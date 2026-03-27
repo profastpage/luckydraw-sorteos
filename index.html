@@ -197,14 +197,87 @@
         .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 16px 0; transition: all 0.3s ease; }
         .navbar.scrolled { background: rgba(15, 23, 42, 0.98); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
 
-        /* Sidebar */
+        /* Sidebar - Enhanced Mobile Menu */
         .sidebar {
-            position: fixed; left: 0; top: 0; bottom: 0; width: 280px;
-            background: rgba(15, 23, 42, 0.98); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-            border-right: 1px solid rgba(255, 255, 255, 0.05); z-index: 900;
-            transform: translateX(-100%); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: fixed; left: 0; top: 0; bottom: 0; width: 300px;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(30, 41, 59, 0.95));
+            backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+            border-right: 1px solid rgba(255, 255, 255, 0.08); z-index: 9999;
+            transform: translateX(-100%); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
         }
         .sidebar.active { transform: translateX(0); }
+        .sidebar-overlay {
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+            z-index: 9998; opacity: 0; visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .sidebar-overlay.active { opacity: 1; visibility: visible; }
+        
+        /* Mobile Menu Items */
+        .mobile-nav-item {
+            display: flex; align-items: center; gap: 12px;
+            width: 100%; padding: 14px 16px;
+            border-radius: 12px;
+            background: transparent;
+            border: 1px solid transparent;
+            color: #9CA3AF;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: left;
+        }
+        .mobile-nav-item:hover {
+            background: rgba(14, 165, 233, 0.1);
+            border-color: rgba(14, 165, 233, 0.3);
+            color: #ffffff;
+            transform: translateX(4px);
+        }
+        .mobile-nav-item i { font-size: 1.1rem; width: 20px; text-align: center; }
+        
+        /* Mobile Submenu */
+        .mobile-submenu {
+            margin-top: 8px;
+            padding-left: 48px;
+            display: none;
+        }
+        .mobile-submenu.open { display: block; animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .mobile-submenu-item {
+            display: flex; align-items: center; gap: 8px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: #6B7280;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .mobile-submenu-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+        }
+        
+        /* Mobile Menu Toggle */
+        .submenu-toggle {
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .submenu-toggle i:last-child {
+            transition: transform 0.3s ease;
+        }
+        .submenu-toggle.open i:last-child {
+            transform: rotate(180deg);
+        }
+
+        /* Mobile Wallet Display */
+        .mobile-wallet {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(139, 92, 246, 0.1));
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            border-radius: 16px;
+            padding: 16px;
+            margin: 16px 0;
+        }
 
         /* Modal */
         .modal-overlay {
@@ -240,9 +313,65 @@
         @keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
 
         /* Responsive */
-        @media (max-width: 768px) { .sidebar { width: 100%; } }
-
-        /* Wallet Card */
+        @media (max-width: 768px) { 
+            .sidebar { width: 100%; max-width: 320px; }
+            
+            /* Mobile navbar adjustments */
+            .navbar { padding: 12px 0; }
+            
+            /* Mobile page padding */
+            .page { padding-top: 70px; }
+            
+            /* Mobile countdown */
+            .countdown-timer { gap: 8px; flex-wrap: wrap; }
+            .countdown-item { min-width: 70px; padding: 12px 16px; }
+            .countdown-value { font-size: 1.5rem; }
+            .countdown-label { font-size: 0.65rem; }
+            
+            /* Mobile trust badges */
+            .trust-badge { padding: 12px 16px; }
+            .trust-badge i { font-size: 1.2rem; }
+            
+            /* Mobile hero text */
+            h1 { font-size: 2rem; }
+            .text-5xl { font-size: 2.5rem; }
+            .text-xl { font-size: 1.125rem; }
+            
+            /* Mobile raffle cards */
+            .raffle-card-img { height: 180px; }
+            
+            /* Mobile buttons */
+            .btn-primary, .btn-secondary { padding: 12px 20px; font-size: 0.9rem; }
+            
+            /* Mobile grid layouts */
+            .grid-cols-1, .grid-cols-2, .grid-cols-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+            
+            /* Mobile live stream */
+            .live-stream-container { border-radius: 12px; }
+            
+            /* Mobile winner cards */
+            .winner-card { padding: 20px; }
+            .winner-card .w-24 { width: 5rem; height: 5rem; }
+        }
+        
+        /* Small mobile adjustments */
+        @media (max-width: 480px) {
+            .countdown-item { min-width: 60px; padding: 8px 12px; }
+            .countdown-value { font-size: 1.25rem; }
+            .raffle-card-img { height: 160px; }
+            h1 { font-size: 1.75rem; }
+        }
+        
+        /* Mobile menu button */
+        .mobile-menu-btn { 
+            display: none; 
+            transition: transform 0.2s ease;
+        }
+        .mobile-menu-btn:active { transform: scale(0.95); }
+        @media (max-width: 768px) { 
+            .mobile-menu-btn { display: block; } 
+            .desktop-nav { display: none; } 
+        }
         .wallet-card {
             background: linear-gradient(135deg, #0EA5E9 0%, #8B5CF6 50%, #EC4899 100%);
             border-radius: 20px; padding: 24px; position: relative; overflow: hidden;
@@ -291,10 +420,6 @@
         /* Page Transitions */
         .page { display: none; animation: fadeIn 0.4s ease; }
         .page.active { display: block; }
-
-        /* Mobile Menu */
-        .mobile-menu-btn { display: none; }
-        @media (max-width: 768px) { .mobile-menu-btn { display: block; } .desktop-nav { display: none; } }
 
         /* Trust Badges */
         .trust-badge {
@@ -365,17 +490,21 @@
                     <div id="walletDisplay" class="hidden md:flex items-center gap-2 glass px-4 py-2 rounded-xl">
                         <i class="fas fa-coins text-accent-gold"></i>
                         <span id="ticketBalance" class="font-bold">250</span>
-                        <span class="text-sm text-gray-400">tickets</span>
+                        <span class="text-sm text-gray-400 hidden sm:inline">tickets</span>
                     </div>
-                    <button id="loginBtn" onclick="navigateTo('login')" class="btn-primary">
+                    <button id="loginBtn" onclick="navigateTo('login')" class="btn-primary hidden sm:inline-flex">
                         <i class="fas fa-user"></i>
-                        <span>Ingresar</span>
+                        <span class="hidden sm:inline">Ingresar</span>
                     </button>
-                    <button id="logoutBtn" onclick="logout()" class="hidden btn-secondary">
+                    <button id="logoutBtn" onclick="logout()" class="hidden btn-secondary hidden sm:inline-flex">
                         <i class="fas fa-sign-out-alt"></i>
-                        <span>Salir</span>
+                        <span class="hidden sm:inline">Salir</span>
                     </button>
-                    <button class="mobile-menu-btn md:hidden text-gray-300 hover:text-white" onclick="toggleSidebar()">
+                    <!-- Mobile Login Icon -->
+                    <button id="loginBtnMobile" onclick="navigateTo('login')" class="sm:hidden text-gray-300 hover:text-white p-2">
+                        <i class="fas fa-user text-lg"></i>
+                    </button>
+                    <button class="mobile-menu-btn md:hidden text-gray-300 hover:text-white p-2" onclick="toggleSidebar()">
                         <i class="fas fa-bars text-xl"></i>
                     </button>
                 </div>
@@ -383,54 +512,112 @@
         </div>
     </nav>
 
-    <!-- Sidebar (Mobile) -->
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar (Mobile Menu) -->
     <div class="sidebar" id="sidebar">
         <div class="p-6">
-            <div class="flex items-center justify-between mb-8">
+            <!-- Header with Logo -->
+            <div class="flex items-center justify-between mb-8 pb-4 border-b border-white/10">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-accent-purple rounded-xl flex items-center justify-center">
+                    <div class="w-12 h-12 bg-gradient-to-br from-primary-500 to-accent-purple rounded-xl flex items-center justify-center shadow-lg shadow-primary-500/30">
                         <i class="fas fa-ticket-alt text-white text-lg"></i>
                     </div>
-                    <span class="text-xl font-bold font-display">LUCKY<span class="gradient-text">DRAW</span></span>
+                    <div>
+                        <span class="text-xl font-bold font-display block">LUCKY<span class="gradient-text">DRAW</span></span>
+                        <span class="text-xs text-gray-500">Sorteos Premium</span>
+                    </div>
                 </div>
-                <button onclick="toggleSidebar()" class="text-gray-400 hover:text-white">
+                <button onclick="toggleSidebar()" class="text-gray-400 hover:text-white transition-colors p-2 hover:bg-white/5 rounded-lg">
                     <i class="fas fa-times text-xl"></i>
                 </button>
             </div>
 
-            <div class="space-y-2">
-                <button onclick="navigateTo('home'); toggleSidebar()" class="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition-colors text-gray-300 hover:text-white">
-                    <i class="fas fa-home mr-3"></i>Inicio
-                </button>
-                <button onclick="navigateTo('sorteos'); toggleSidebar()" class="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition-colors text-gray-300 hover:text-white">
-                    <i class="fas fa-ticket-alt mr-3"></i>Sorteos
-                </button>
-                <button onclick="navigateTo('live'); toggleSidebar()" class="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition-colors text-gray-300 hover:text-white">
-                    <i class="fas fa-video mr-3"></i>En Vivo
-                </button>
-                <button onclick="navigateTo('ganadores'); toggleSidebar()" class="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition-colors text-gray-300 hover:text-white">
-                    <i class="fas fa-trophy mr-3"></i>Ganadores
-                </button>
-                <!-- Internal views only (hidden from public demo) -->
-                <button onclick="navigateTo('dashboard'); toggleSidebar()" class="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition-colors text-gray-500 hover:text-gray-400 opacity-50 cursor-not-allowed" title="Acceso interno - Demo pública">
-                    <i class="fas fa-user mr-3"></i>Mi Cuenta <span class="text-xs ml-2">(Demo)</span>
-                </button>
-                <button onclick="navigateTo('admin'); toggleSidebar()" class="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition-colors text-gray-500 hover:text-gray-400 opacity-50 cursor-not-allowed" title="Acceso interno - Demo pública">
-                    <i class="fas fa-cog mr-3"></i>Admin <span class="text-xs ml-2">(Demo)</span>
+            <!-- Mobile Wallet Display -->
+            <div class="mobile-wallet" id="mobileWalletDisplay">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <div class="text-xs text-gray-400 mb-1">Saldo de Tickets</div>
+                        <div class="text-2xl font-bold font-display text-white" id="mobileTicketBalance">250</div>
+                    </div>
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-accent-gold to-orange-500 flex items-center justify-center">
+                        <i class="fas fa-coins text-white text-lg"></i>
+                    </div>
+                </div>
+                <button onclick="openBuyTicketsModal(); toggleSidebar()" class="btn-primary w-full mt-3 text-sm py-3">
+                    <i class="fas fa-plus"></i>
+                    <span>Comprar Tickets</span>
                 </button>
             </div>
 
+            <!-- Navigation Menu -->
+            <div class="space-y-2 mt-6">
+                <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3 px-2">Navegación</div>
+                
+                <button onclick="navigateTo('home'); toggleSidebar()" class="mobile-nav-item">
+                    <i class="fas fa-home text-primary-400"></i>
+                    <span>Inicio</span>
+                </button>
+                
+                <button onclick="navigateTo('sorteos'); toggleSidebar()" class="mobile-nav-item">
+                    <i class="fas fa-ticket-alt text-accent-purple"></i>
+                    <span>Sorteos</span>
+                </button>
+                
+                <button onclick="navigateTo('live'); toggleSidebar()" class="mobile-nav-item">
+                    <i class="fas fa-video text-red-500"></i>
+                    <span>En Vivo</span>
+                    <span class="ml-auto text-xs bg-red-500/20 text-red-400 px-2 py-0.5 rounded-full">LIVE</span>
+                </button>
+                
+                <button onclick="navigateTo('ganadores'); toggleSidebar()" class="mobile-nav-item">
+                    <i class="fas fa-trophy text-accent-gold"></i>
+                    <span>Ganadores</span>
+                </button>
+            </div>
+
+            <!-- Account Section (Demo) -->
+            <div class="mt-6 pt-6 border-t border-white/10">
+                <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3 px-2">Cuenta</div>
+                
+                <button onclick="navigateTo('dashboard'); toggleSidebar()" class="mobile-nav-item opacity-50 cursor-not-allowed">
+                    <i class="fas fa-user text-gray-500"></i>
+                    <span class="text-gray-500">Mi Cuenta</span>
+                    <span class="ml-auto text-xs text-gray-600 bg-gray-500/20 px-2 py-0.5 rounded-full">Demo</span>
+                </button>
+                
+                <button onclick="navigateTo('login'); toggleSidebar()" class="mobile-nav-item">
+                    <i class="fas fa-sign-in-alt text-primary-400"></i>
+                    <span>Ingresar</span>
+                </button>
+                
+                <button onclick="navigateTo('admin'); toggleSidebar()" class="mobile-nav-item opacity-50 cursor-not-allowed">
+                    <i class="fas fa-cog text-gray-500"></i>
+                    <span class="text-gray-500">Admin</span>
+                    <span class="ml-auto text-xs text-gray-600 bg-gray-500/20 px-2 py-0.5 rounded-full">Demo</span>
+                </button>
+            </div>
+
+            <!-- Footer Info -->
             <div class="mt-8 pt-8 border-t border-white/10">
                 <div class="glass-card rounded-xl p-4">
                     <div class="flex items-center gap-3 mb-3">
-                        <i class="fas fa-coins text-accent-gold text-xl"></i>
-                        <span class="text-sm text-gray-400">Saldo de Tickets</span>
+                        <i class="fas fa-shield-alt text-primary-400"></i>
+                        <span class="text-sm font-medium text-white">100% Seguro</span>
                     </div>
-                    <div class="text-2xl font-bold font-display" id="mobileTicketBalance">250</div>
-                    <button onclick="openBuyTicketsModal()" class="btn-primary w-full mt-3 text-sm">
-                        <i class="fas fa-plus"></i>
-                        <span>Comprar Tickets</span>
-                    </button>
+                    <p class="text-xs text-gray-500">Sorteos transparentes y verificables en tiempo real</p>
+                </div>
+                
+                <div class="flex items-center justify-center gap-4 mt-4 text-xs text-gray-600">
+                    <span><i class="fab fa-facebook mr-1"></i></span>
+                    <span><i class="fab fa-instagram mr-1"></i></span>
+                    <span><i class="fab fa-twitter mr-1"></i></span>
+                    <span><i class="fab fa-tiktok mr-1"></i></span>
+                </div>
+                
+                <div class="text-center mt-4 text-xs text-gray-600">
+                    © 2025 LUCKYDRAW Perú
                 </div>
             </div>
         </div>
@@ -1518,6 +1705,8 @@
 
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('active');
+            document.getElementById('sidebarOverlay').classList.toggle('active');
+            document.body.style.overflow = document.getElementById('sidebar').classList.contains('active') ? 'hidden' : '';
         }
 
         // ============================================

@@ -1,0 +1,1808 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUCKYDRAW | Sorteos Premium con Resultados en Vivo</title>
+    <meta name="description" content="Participa en sorteos exclusivos con transparencia total. Resultados verificables en tiempo real.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#F0F9FF', 100: '#E0F2FE', 200: '#BAE6FD', 300: '#7DD3FC',
+                            400: '#38BDF8', 500: '#0EA5E9', 600: '#0284C7', 700: '#0369A1',
+                            800: '#075985', 900: '#0C4A6E',
+                        },
+                        accent: {
+                            purple: '#8B5CF6',
+                            pink: '#EC4899',
+                            gold: '#F59E0B',
+                        },
+                        dark: {
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            700: '#334155',
+                            600: '#475569',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'spin-slow': 'spin 3s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'shimmer': 'shimmer 3s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 20px rgba(14, 165, 233, 0.3)' },
+                            '100%': { boxShadow: '0 0 40px rgba(14, 165, 233, 0.6)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%); color: #ffffff; min-height: 100vh; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Space Grotesk', sans-serif; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0F172A; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #0EA5E9, #8B5CF6); border-radius: 4px; }
+
+        /* Glass Effect */
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .glass-card { background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95)); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.08); }
+
+        /* Gradient Text */
+        .gradient-text { background: linear-gradient(135deg, #0EA5E9 0%, #8B5CF6 50%, #EC4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+        /* Gradient Border */
+        .gradient-border { position: relative; background: #1E293B; border-radius: 16px; }
+        .gradient-border::before { content: ''; position: absolute; inset: -2px; background: linear-gradient(135deg, #0EA5E9, #8B5CF6, #EC4899); border-radius: 18px; z-index: -1; opacity: 0.5; }
+
+        /* Buttons - Enhanced for Conversion */
+        .btn-primary {
+            background: linear-gradient(135deg, #0EA5E9 0%, #8B5CF6 100%);
+            color: white; font-weight: 600; padding: 14px 28px; border-radius: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex; align-items: center; gap: 8px; border: none; cursor: pointer;
+            box-shadow: 0 4px 20px rgba(14, 165, 233, 0.3);
+            position: relative; overflow: hidden;
+        }
+        .btn-primary::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+        .btn-primary:hover::before { left: 100%; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(14, 165, 233, 0.5); }
+        .btn-primary:active { transform: translateY(-1px); }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1); color: white; font-weight: 600;
+            padding: 14px 28px; border-radius: 12px; transition: all 0.3s ease;
+            display: inline-flex; align-items: center; gap: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2); cursor: pointer;
+        }
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.3); transform: translateY(-2px); }
+
+        .btn-google {
+            background: #ffffff; color: #1F2937; font-weight: 600;
+            padding: 16px 32px; border-radius: 12px; transition: all 0.3s ease;
+            display: inline-flex; align-items: center; gap: 12px;
+            border: 1px solid #E5E7EB; cursor: pointer; width: 100%; justify-content: center;
+        }
+        .btn-google:hover { background: #F9FAFB; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1); }
+
+        .btn-urgent {
+            background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+            color: white; font-weight: 700; padding: 14px 28px; border-radius: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex; align-items: center; gap: 8px; border: none; cursor: pointer;
+            box-shadow: 0 4px 20px rgba(239, 68, 68, 0.4);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        .btn-urgent:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(239, 68, 68, 0.6); }
+
+        /* Cards - Enhanced */
+        .raffle-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
+            border-radius: 20px; overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+        }
+        .raffle-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(14, 165, 233, 0.4);
+            box-shadow: 0 25px 80px rgba(14, 165, 233, 0.2);
+        }
+        .raffle-card-img { position: relative; height: 240px; overflow: hidden; }
+        .raffle-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .raffle-card:hover .raffle-card-img img { transform: scale(1.08); }
+
+        /* Urgency Badges */
+        .badge { padding: 6px 14px; border-radius: 100px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+        .badge-active { background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(34, 197, 94, 0.1)); color: #22C55E; border: 1px solid rgba(34, 197, 94, 0.3); }
+        .badge-closed { background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.1)); color: #EF4444; border: 1px solid rgba(239, 68, 68, 0.3); }
+        .badge-ended { background: linear-gradient(135deg, rgba(107, 114, 128, 0.2), rgba(107, 114, 128, 0.1)); color: #9CA3AF; border: 1px solid rgba(107, 114, 128, 0.3); }
+        .badge-live { background: linear-gradient(135deg, rgba(239, 68, 68, 0.3), rgba(239, 68, 68, 0.2)); color: #EF4444; border: 1px solid rgba(239, 68, 68, 0.5); animation: pulse 2s infinite; }
+        .badge-urgent { background: linear-gradient(135deg, rgba(239, 68, 68, 0.3), rgba(220, 38, 38, 0.2)); color: #EF4444; border: 1px solid rgba(239, 68, 68, 0.5); animation: pulse 1.5s infinite; }
+        .badge-hot { background: linear-gradient(135deg, rgba(245, 158, 11, 0.3), rgba(217, 119, 6, 0.2)); color: #F59E0B; border: 1px solid rgba(245, 158, 11, 0.5); }
+
+        /* Inputs */
+        .input-field {
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px; padding: 14px 18px; color: white; font-size: 1rem;
+            transition: all 0.3s ease; width: 100%;
+        }
+        .input-field:focus { outline: none; border-color: #0EA5E9; background: rgba(255, 255, 255, 0.08); box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1); }
+        .input-field::placeholder { color: rgba(255, 255, 255, 0.4); }
+
+        /* Navigation */
+        .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 16px 0; transition: all 0.3s ease; }
+        .navbar.scrolled { background: rgba(15, 23, 42, 0.98); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed; left: 0; top: 0; bottom: 0; width: 280px;
+            background: rgba(15, 23, 42, 0.98); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+            border-right: 1px solid rgba(255, 255, 255, 0.05); z-index: 900;
+            transform: translateX(-100%); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .sidebar.active { transform: translateX(0); }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 9999;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden; transition: all 0.3s ease;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-content {
+            background: linear-gradient(145deg, #1E293B, #0F172A); border-radius: 24px;
+            padding: 32px; max-width: 500px; width: 90%; max-height: 90vh; overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .modal-overlay.active .modal-content { transform: scale(1); }
+
+        /* Tooltip */
+        .tooltip { position: relative; }
+        .tooltip::after {
+            content: attr(data-tooltip); position: absolute; bottom: 100%; left: 50%;
+            transform: translateX(-50%) translateY(-8px); background: #0F172A; color: white;
+            padding: 8px 12px; border-radius: 8px; font-size: 0.75rem; white-space: nowrap;
+            opacity: 0; visibility: hidden; transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1); z-index: 100;
+        }
+        .tooltip:hover::after { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(-4px); }
+
+        /* Animations */
+        .fade-in { animation: fadeIn 0.5s ease forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .slide-in { animation: slideIn 0.5s ease forwards; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+
+        /* Responsive */
+        @media (max-width: 768px) { .sidebar { width: 100%; } }
+
+        /* Wallet Card */
+        .wallet-card {
+            background: linear-gradient(135deg, #0EA5E9 0%, #8B5CF6 50%, #EC4899 100%);
+            border-radius: 20px; padding: 24px; position: relative; overflow: hidden;
+        }
+        .wallet-card::before {
+            content: ''; position: absolute; top: -50%; right: -50%; width: 200px; height: 200px;
+            background: rgba(255, 255, 255, 0.1); border-radius: 50%;
+        }
+
+        /* Code Grid */
+        .code-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 8px; }
+        .code-item {
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px; padding: 12px 8px; text-align: center;
+            font-family: 'Space Grotesk', monospace; font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        .code-item:hover { background: rgba(14, 165, 233, 0.2); border-color: #0EA5E9; transform: scale(1.05); }
+        .code-item.winner { background: linear-gradient(135deg, rgba(34, 197, 94, 0.3), rgba(34, 197, 94, 0.2)); border-color: #22C55E; color: #22C55E; }
+
+        /* Live Stream */
+        .live-stream-container {
+            position: relative; border-radius: 20px; overflow: hidden;
+            aspect-ratio: 16/9; background: #000;
+        }
+        .live-indicator {
+            position: absolute; top: 20px; left: 20px; background: #EF4444; color: white;
+            padding: 6px 14px; border-radius: 100px; font-size: 0.75rem; font-weight: 700;
+            display: flex; align-items: center; gap: 6px; animation: pulse 2s infinite;
+        }
+        .live-dot { width: 8px; height: 8px; background: white; border-radius: 50%; animation: blink 1s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+        /* Countdown Timer */
+        .countdown-timer {
+            display: flex; gap: 16px; justify-content: center;
+        }
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(8px);
+            border-radius: 12px; padding: 16px 20px; text-align: center;
+            min-width: 80px; border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .countdown-value { font-size: 2rem; font-weight: 800; font-family: 'Space Grotesk', sans-serif; background: linear-gradient(135deg, #0EA5E9, #8B5CF6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .countdown-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: #9CA3AF; margin-top: 4px; }
+
+        /* Page Transitions */
+        .page { display: none; animation: fadeIn 0.4s ease; }
+        .page.active { display: block; }
+
+        /* Mobile Menu */
+        .mobile-menu-btn { display: none; }
+        @media (max-width: 768px) { .mobile-menu-btn { display: block; } .desktop-nav { display: none; } }
+
+        /* Trust Badges */
+        .trust-badge {
+            display: flex; align-items: center; gap: 12px;
+            padding: 16px 20px; background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+        .trust-badge:hover { background: rgba(255, 255, 255, 0.05); border-color: rgba(14, 165, 233, 0.3); transform: translateY(-2px); }
+        .trust-badge i { font-size: 1.5rem; color: #0EA5E9; }
+
+        /* Progress Bar with Glow */
+        .progress-bar {
+            position: relative; width: 100%; height: 8px;
+            background: rgba(255, 255, 255, 0.1); border-radius: 4px; overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%; background: linear-gradient(90deg, #0EA5E9, #8B5CF6, #EC4899);
+            border-radius: 4px; position: relative;
+        }
+        .progress-fill::after {
+            content: ''; position: absolute; top: 0; right: 0; width: 50px; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4));
+            animation: shimmer 2s infinite;
+        }
+
+        /* Winner Card */
+        .winner-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+            border-radius: 20px; padding: 24px; text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative; overflow: hidden;
+        }
+        .winner-card::before {
+            content: '🏆'; position: absolute; top: -20px; right: -20px;
+            font-size: 8rem; opacity: 0.05; transform: rotate(15deg);
+        }
+        .winner-card:hover { transform: translateY(-8px); border-color: rgba(245, 158, 11, 0.3); box-shadow: 0 20px 60px rgba(245, 158, 11, 0.15); }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar glass" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-accent-purple rounded-xl flex items-center justify-center shadow-lg shadow-primary-500/30">
+                        <i class="fas fa-ticket-alt text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-bold font-display">LUCKY<span class="gradient-text">DRAW</span></span>
+                </div>
+
+                <!-- Desktop Nav -->
+                <div class="desktop-nav hidden md:flex items-center gap-8">
+                    <button onclick="navigateTo('home')" class="text-gray-300 hover:text-white transition-colors font-medium">Inicio</button>
+                    <button onclick="navigateTo('sorteos')" class="text-gray-300 hover:text-white transition-colors font-medium">Sorteos</button>
+                    <button onclick="navigateTo('live')" class="text-gray-300 hover:text-white transition-colors font-medium">
+                        <span class="text-red-500 mr-1">●</span>En Vivo
+                    </button>
+                    <button onclick="navigateTo('ganadores')" class="text-gray-300 hover:text-white transition-colors font-medium">Ganadores</button>
+                </div>
+
+                <!-- Right Side -->
+                <div class="flex items-center gap-4">
+                    <div id="walletDisplay" class="hidden md:flex items-center gap-2 glass px-4 py-2 rounded-xl">
+                        <i class="fas fa-coins text-accent-gold"></i>
+                        <span id="ticketBalance" class="font-bold">0</span>
+                        <span class="text-sm text-gray-400">tickets</span>
+                    </div>
+                    <button id="loginBtn" onclick="navigateTo('login')" class="btn-primary">
+                        <i class="fas fa-user"></i>
+                        <span>Ingresar</span>
+                    </button>
+                    <button id="logoutBtn" onclick="logout()" class="hidden btn-secondary">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Salir</span>
+                    </button>
+                    <button class="mobile-menu-btn md:hidden text-gray-300 hover:text-white" onclick="toggleSidebar()">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar (Mobile) -->
+    <div class="sidebar" id="sidebar">
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-8">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-accent-purple rounded-xl flex items-center justify-center">
+                        <i class="fas fa-ticket-alt text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-bold font-display">LUCKY<span class="gradient-text">DRAW</span></span>
+                </div>
+                <button onclick="toggleSidebar()" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <div class="space-y-2">
+                <button onclick="navigateTo('home'); toggleSidebar()" class="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition-colors text-gray-300 hover:text-white">
+                    <i class="fas fa-home mr-3"></i>Inicio
+                </button>
+                <button onclick="navigateTo('sorteos'); toggleSidebar()" class="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition-colors text-gray-300 hover:text-white">
+                    <i class="fas fa-ticket-alt mr-3"></i>Sorteos
+                </button>
+                <button onclick="navigateTo('live'); toggleSidebar()" class="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition-colors text-gray-300 hover:text-white">
+                    <i class="fas fa-video mr-3"></i>En Vivo
+                </button>
+                <button onclick="navigateTo('ganadores'); toggleSidebar()" class="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition-colors text-gray-300 hover:text-white">
+                    <i class="fas fa-trophy mr-3"></i>Ganadores
+                </button>
+                <button onclick="navigateTo('dashboard'); toggleSidebar()" class="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition-colors text-gray-300 hover:text-white">
+                    <i class="fas fa-user mr-3"></i>Mi Cuenta
+                </button>
+                <button onclick="navigateTo('admin'); toggleSidebar()" class="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition-colors text-gray-300 hover:text-white">
+                    <i class="fas fa-cog mr-3"></i>Admin
+                </button>
+            </div>
+
+            <div class="mt-8 pt-8 border-t border-white/10">
+                <div class="glass-card rounded-xl p-4">
+                    <div class="flex items-center gap-3 mb-3">
+                        <i class="fas fa-coins text-accent-gold text-xl"></i>
+                        <span class="text-sm text-gray-400">Saldo de Tickets</span>
+                    </div>
+                    <div class="text-2xl font-bold font-display" id="mobileTicketBalance">0</div>
+                    <button onclick="openBuyTicketsModal()" class="btn-primary w-full mt-3 text-sm">
+                        <i class="fas fa-plus"></i>
+                        <span>Comprar Tickets</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE: HOME -->
+    <div id="home" class="page active pt-24">
+        <!-- Hero Section - Optimized for Conversion -->
+        <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-b from-primary-900/20 to-dark-900"></div>
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-500/20 rounded-full filter blur-3xl animate-pulse-slow"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent-purple/20 rounded-full filter blur-3xl animate-pulse-slow" style="animation-delay: 1s;"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+                <div class="text-center">
+                    <div class="fade-in">
+                        <span class="inline-flex items-center gap-2 px-6 py-3 rounded-full glass text-primary-400 text-sm font-semibold tracking-widest uppercase mb-6">
+                            <i class="fas fa-shield-alt mr-2"></i>
+                            Resultados Verificables en Tiempo Real
+                        </span>
+                    </div>
+
+                    <h1 class="fade-in text-5xl md:text-7xl lg:text-8xl font-black font-display mb-8 leading-tight" style="animation-delay: 0.1s;">
+                        Gana Premios <br/>
+                        <span class="gradient-text">Extraordinarios</span>
+                    </h1>
+
+                    <p class="fade-in text-xl md:text-2xl text-gray-400 mb-12 max-w-3xl mx-auto font-light" style="animation-delay: 0.2s;">
+                        Participa en sorteos exclusivos con total transparencia. 
+                        Sistema seguro, resultados en vivo y premios entregados al instante.
+                    </p>
+
+                    <div class="fade-in flex flex-col sm:flex-row gap-4 justify-center" style="animation-delay: 0.3s;">
+                        <button onclick="navigateTo('sorteos')" class="btn-primary px-10 py-5 text-lg">
+                            <i class="fas fa-ticket-alt text-xl"></i>
+                            <span>Ver Sorteos Activos</span>
+                        </button>
+                        <button onclick="navigateTo('live')" class="btn-secondary px-10 py-5 text-lg">
+                            <i class="fas fa-video"></i>
+                            <span>Ver Sorteo en Vivo</span>
+                        </button>
+                    </div>
+
+                    <!-- Trust Elements (Not Fake Stats) -->
+                    <div class="fade-in grid grid-cols-1 md:grid-cols-3 gap-6 mt-20" style="animation-delay: 0.4s;">
+                        <div class="trust-badge">
+                            <i class="fas fa-video text-green-500"></i>
+                            <div class="text-left">
+                                <div class="font-bold text-white">Resultados en Vivo</div>
+                                <div class="text-sm text-gray-400">Transparencia total</div>
+                            </div>
+                        </div>
+                        <div class="trust-badge">
+                            <i class="fas fa-lock text-primary-500"></i>
+                            <div class="text-left">
+                                <div class="font-bold text-white">Sistema Seguro</div>
+                                <div class="text-sm text-gray-400">Pagos protegidos</div>
+                            </div>
+                        </div>
+                        <div class="trust-badge">
+                            <i class="fas fa-check-circle text-accent-purple"></i>
+                            <div class="text-left">
+                                <div class="font-bold text-white">Verificable</div>
+                                <div class="text-sm text-gray-400">Códigos únicos</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Raffles with Urgency -->
+        <section class="py-24 bg-dark-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-black font-display mb-4">
+                        Sorteos <span class="gradient-text">Destacados</span>
+                    </h2>
+                    <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                        Participa ahora en nuestros sorteos más populares. ¡Los tickets se agotan rápido!
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="featuredRaffles">
+                    <!-- Raffles will be injected by JS -->
+                </div>
+
+                <div class="text-center mt-12">
+                    <button onclick="navigateTo('sorteos')" class="btn-secondary px-8 py-4">
+                        <span>Ver Todos los Sorteos</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works - Simplified -->
+        <section class="py-24 bg-gradient-to-b from-dark-900 to-dark-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-black font-display mb-4">
+                        Participar es <span class="gradient-text">Muy Fácil</span>
+                    </h2>
+                    <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                        Tres simples pasos para ganar premios increíbles.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="glass-card rounded-2xl p-8 text-center fade-in">
+                        <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center shadow-lg shadow-primary-500/30">
+                            <i class="fas fa-user-plus text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold font-display mb-4">1. Crea tu Cuenta</h3>
+                        <p class="text-gray-400">Registro gratuito en 30 segundos con Google. Sin complicaciones.</p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-8 text-center fade-in" style="animation-delay: 0.1s;">
+                        <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-accent-purple to-accent-pink flex items-center justify-center shadow-lg shadow-accent-purple/30">
+                            <i class="fas fa-coins text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold font-display mb-4">2. Elige tus Tickets</h3>
+                        <p class="text-gray-400">Selecciona cuántos tickets quieres para aumentar tus posibilidades.</p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-8 text-center fade-in" style="animation-delay: 0.2s;">
+                        <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-accent-gold to-orange-500 flex items-center justify-center shadow-lg shadow-accent-gold/30">
+                            <i class="fas fa-trophy text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold font-display mb-4">3. ¡Espera el Resultado!</h3>
+                        <p class="text-gray-400">Mira el sorteo en vivo y recibe tu premio al instante si ganas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE: SORTEOS -->
+    <div id="sorteos" class="page pt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="mb-12">
+                <h1 class="text-4xl md:text-5xl font-black font-display mb-4">
+                    Todos los <span class="gradient-text">Sorteos</span>
+                </h1>
+                <p class="text-gray-400 text-lg">Explora y participa en nuestros sorteos activos. ¡Actúa rápido!</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="flex flex-wrap gap-4 mb-8">
+                <button class="filter-btn active px-6 py-3 rounded-xl glass text-sm font-semibold transition-all" data-filter="all">
+                    Todos
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-xl glass text-gray-400 hover:text-white text-sm font-semibold transition-all" data-filter="active">
+                    <i class="fas fa-circle text-green-500 mr-2 text-xs"></i>Activos
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-xl glass text-gray-400 hover:text-white text-sm font-semibold transition-all" data-filter="closed">
+                    <i class="fas fa-circle text-red-500 mr-2 text-xs"></i>Cerrados
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-xl glass text-gray-400 hover:text-white text-sm font-semibold transition-all" data-filter="ended">
+                    <i class="fas fa-circle text-gray-500 mr-2 text-xs"></i>Terminados
+                </button>
+            </div>
+
+            <!-- Raffles Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="rafflesGrid">
+                <!-- Raffles will be injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE: DETALLE DE SORTEO -->
+    <div id="sorteo-detalle" class="page pt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <button onclick="navigateTo('sorteos')" class="btn-secondary mb-8">
+                <i class="fas fa-arrow-left"></i>
+                <span>Volver a Sorteos</span>
+            </button>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Image -->
+                <div class="gradient-border">
+                    <div class="raffle-card-img h-96 rounded-2xl overflow-hidden">
+                        <img id="detailImage" src="" alt="Sorteo" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <!-- Info -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span id="detailStatus" class="badge badge-active">Activo</span>
+                        <span id="detailLive" class="badge badge-live hidden">
+                            <span class="live-dot"></span>
+                            EN VIVO
+                        </span>
+                        <span id="detailUrgent" class="badge badge-urgent hidden">
+                            <i class="fas fa-fire mr-1"></i>Últimos Tickets
+                        </span>
+                    </div>
+
+                    <h1 id="detailTitle" class="text-4xl md:text-5xl font-black font-display mb-6"></h1>
+                    <p id="detailDescription" class="text-gray-400 text-lg mb-8 leading-relaxed"></p>
+
+                    <!-- Countdown Timer -->
+                    <div class="glass-card rounded-xl p-6 mb-8">
+                        <div class="text-center mb-4">
+                            <div class="text-sm text-gray-400 mb-2">El sorteo inicia en:</div>
+                            <div class="countdown-timer" id="detailCountdown">
+                                <div class="countdown-item">
+                                    <div class="countdown-value" id="cd-days">00</div>
+                                    <div class="countdown-label">Días</div>
+                                </div>
+                                <div class="countdown-item">
+                                    <div class="countdown-value" id="cd-hours">00</div>
+                                    <div class="countdown-label">Horas</div>
+                                </div>
+                                <div class="countdown-item">
+                                    <div class="countdown-value" id="cd-minutes">00</div>
+                                    <div class="countdown-label">Min</div>
+                                </div>
+                                <div class="countdown-item">
+                                    <div class="countdown-value" id="cd-seconds">00</div>
+                                    <div class="countdown-label">Seg</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-4 mb-8">
+                        <div class="glass-card rounded-xl p-4 text-center">
+                            <div class="text-2xl font-bold font-display gradient-text" id="detailTickets">0</div>
+                            <div class="text-sm text-gray-400">Vendidos</div>
+                        </div>
+                        <div class="glass-card rounded-xl p-4 text-center">
+                            <div class="text-2xl font-bold font-display gradient-text" id="detailRemaining">0</div>
+                            <div class="text-sm text-gray-400">Restantes</div>
+                        </div>
+                        <div class="glass-card rounded-xl p-4 text-center">
+                            <div class="text-2xl font-bold font-display gradient-text" id="detailPrice">0</div>
+                            <div class="text-sm text-gray-400">Precio/Ticket</div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="mb-8">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-gray-400">Progreso del sorteo</span>
+                            <span class="text-primary-400 font-bold" id="detailProgress">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="detailProgressFill" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Purchase Section -->
+                    <div class="glass-card rounded-xl p-6 mb-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-gray-400">Tu Saldo:</span>
+                            <span class="text-2xl font-bold font-display text-accent-gold">
+                                <i class="fas fa-coins mr-2"></i>
+                                <span id="detailBalance">0</span>
+                            </span>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-sm text-gray-400 mb-2">Cantidad de Tickets</label>
+                            <input type="number" id="ticketQuantity" min="1" value="1" class="input-field" onchange="updateTotal()">
+                        </div>
+
+                        <div class="flex items-center justify-between mb-6 pb-6 border-b border-white/10">
+                            <span class="text-lg">Total a Pagar:</span>
+                            <span id="totalCost" class="text-3xl font-bold font-display gradient-text">0 tickets</span>
+                        </div>
+
+                        <button onclick="participate()" class="btn-primary w-full py-4 text-lg">
+                            <i class="fas fa-ticket-alt text-xl"></i>
+                            <span>Participar Ahora</span>
+                        </button>
+                        
+                        <p class="text-center text-xs text-gray-500 mt-4">
+                            <i class="fas fa-shield-alt mr-1"></i>
+                            Pago seguro • Resultados verificables
+                        </p>
+                    </div>
+
+                    <!-- Transparency -->
+                    <button onclick="openTransparencyModal()" class="btn-secondary w-full">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Ver Transparencia del Sorteo</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE: LOGIN -->
+    <div id="login" class="page pt-24 min-h-screen flex items-center justify-center">
+        <div class="max-w-md mx-auto px-4">
+            <div class="glass-card rounded-3xl p-8 md:p-12">
+                <div class="text-center mb-8">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-primary-500 to-accent-purple flex items-center justify-center shadow-lg shadow-primary-500/30">
+                        <i class="fas fa-ticket-alt text-4xl text-white"></i>
+                    </div>
+                    <h1 class="text-3xl font-black font-display mb-2">¡Bienvenido!</h1>
+                    <p class="text-gray-400">Inicia sesión en segundos y comienza a ganar</p>
+                </div>
+
+                <button onclick="loginWithGoogle()" class="btn-google mb-6">
+                    <img src="https://www.google.com/favicon.ico" alt="Google" class="w-5 h-5">
+                    <span>Continuar con Google</span>
+                </button>
+
+                <div class="relative mb-6">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-white/10"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-4 bg-dark-800 text-gray-400">o continúa con email</span>
+                    </div>
+                </div>
+
+                <form onsubmit="handleEmailLogin(event)" class="space-y-4">
+                    <div>
+                        <input type="email" placeholder="tu@email.com" class="input-field" required>
+                    </div>
+                    <div>
+                        <input type="password" placeholder="Contraseña" class="input-field" required>
+                    </div>
+                    <button type="submit" class="btn-primary w-full py-4">
+                        <span>Iniciar Sesión</span>
+                    </button>
+                </form>
+
+                <p class="text-center text-gray-400 text-sm mt-6">
+                    ¿No tienes cuenta? 
+                    <button class="text-primary-400 hover:text-primary-300 font-medium">Regístrate gratis</button>
+                </p>
+
+                <div class="mt-8 pt-8 border-t border-white/10">
+                    <div class="flex items-center justify-center gap-6 text-xs text-gray-500">
+                        <span><i class="fas fa-lock mr-1"></i>Seguro</span>
+                        <span><i class="fas fa-bolt mr-1"></i>Rápido</span>
+                        <span><i class="fas fa-check mr-1"></i>Verificado</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE: DASHBOARD -->
+    <div id="dashboard" class="page pt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <h1 class="text-4xl md:text-5xl font-black font-display mb-8">
+                Mi <span class="gradient-text">Cuenta</span>
+            </h1>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Wallet -->
+                <div class="lg:col-span-2">
+                    <div class="wallet-card mb-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <div class="text-sm opacity-80 mb-1">Saldo de Tickets</div>
+                                <div class="text-5xl font-black font-display" id="dashboardBalance">0</div>
+                            </div>
+                            <i class="fas fa-coins text-6xl opacity-30"></i>
+                        </div>
+                        <button onclick="openBuyTicketsModal()" class="bg-white/20 hover:bg-white/30 transition-colors px-6 py-3 rounded-xl font-semibold">
+                            <i class="fas fa-plus mr-2"></i>
+                            Comprar Más Tickets
+                        </button>
+                    </div>
+
+                    <!-- My Raffles -->
+                    <div class="glass-card rounded-2xl p-6">
+                        <h2 class="text-2xl font-bold font-display mb-6">Mis Participaciones</h2>
+                        <div id="myRaffles" class="space-y-4">
+                            <!-- Will be populated by JS -->
+                            <div class="text-center py-12 text-gray-400">
+                                <i class="fas fa-ticket-alt text-4xl mb-4 opacity-50"></i>
+                                <p>No has participado en ningún sorteo aún</p>
+                                <button onclick="navigateTo('sorteos')" class="btn-primary mt-4">
+                                    <i class="fas fa-ticket-alt"></i>
+                                    <span>Ver Sorteos</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="space-y-6">
+                    <!-- User Info -->
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-primary-500 to-accent-purple flex items-center justify-center text-2xl font-bold">
+                                U
+                            </div>
+                            <div>
+                                <div id="userName" class="text-xl font-bold">Usuario</div>
+                                <div id="userEmail" class="text-gray-400 text-sm">usuario@email.com</div>
+                            </div>
+                        </div>
+                        <button onclick="logout()" class="btn-secondary w-full">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Cerrar Sesión</span>
+                        </button>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="glass-card rounded-2xl p-6">
+                        <h3 class="text-lg font-bold mb-4">Estadísticas</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-400">Sorteos Activos</span>
+                                <span id="statActive" class="font-bold">0</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-400">Tickets Totales</span>
+                                <span id="statTickets" class="font-bold">0</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-400">Premios Ganados</span>
+                                <span id="statWins" class="font-bold text-accent-gold">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE: ADMIN -->
+    <div id="admin" class="page pt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <h1 class="text-4xl md:text-5xl font-black font-display mb-8">
+                Panel <span class="gradient-text">Admin</span>
+            </h1>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Create Raffle Form -->
+                <div class="lg:col-span-2">
+                    <div class="glass-card rounded-2xl p-8">
+                        <h2 class="text-2xl font-bold font-display mb-6">
+                            <i class="fas fa-plus-circle mr-2 text-primary-400"></i>
+                            Crear Nuevo Sorteo
+                        </h2>
+
+                        <form onsubmit="createRaffle(event)" class="space-y-6">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2 tooltip" data-tooltip="Nombre atractivo y descriptivo del sorteo">
+                                    Título del Sorteo *
+                                </label>
+                                <input type="text" id="adminTitle" class="input-field" placeholder="Ej: iPhone 15 Pro Max" required>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2 tooltip" data-tooltip="Descripción detallada del premio">
+                                    Descripción *
+                                </label>
+                                <textarea id="adminDescription" rows="4" class="input-field" placeholder="Describe el premio y las características..." required></textarea>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm text-gray-400 mb-2 tooltip" data-tooltip="Cantidad total de tickets disponibles">
+                                        Total de Tickets *
+                                    </label>
+                                    <input type="number" id="adminTotalTickets" class="input-field" placeholder="100" min="10" required>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm text-gray-400 mb-2 tooltip" data-tooltip="Precio por cada ticket">
+                                        Precio por Ticket *
+                                    </label>
+                                    <input type="number" id="adminPrice" class="input-field" placeholder="5" min="1" required>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2 tooltip" data-tooltip="Fecha y hora del sorteo en vivo">
+                                    Fecha del Sorteo *
+                                </label>
+                                <input type="datetime-local" id="adminDate" class="input-field" required>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2 tooltip" data-tooltip="URL de la imagen del premio">
+                                    URL de Imagen
+                                </label>
+                                <input type="url" id="adminImage" class="input-field" placeholder="https://...">
+                            </div>
+
+                            <div class="flex gap-4">
+                                <button type="submit" class="btn-primary flex-1">
+                                    <i class="fas fa-plus"></i>
+                                    <span>Crear Sorteo</span>
+                                </button>
+                                <button type="reset" class="btn-secondary">
+                                    <i class="fas fa-undo"></i>
+                                    <span>Limpiar</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Raffles List -->
+                <div>
+                    <div class="glass-card rounded-2xl p-6">
+                        <h2 class="text-xl font-bold font-display mb-6">Sorteos Existentes</h2>
+                        <div id="adminRafflesList" class="space-y-4">
+                            <!-- Will be populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE: LIVE STREAM -->
+    <div id="live" class="page pt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-black font-display mb-4">
+                    Sorteo en <span class="gradient-text">Vivo</span>
+                </h1>
+                <p class="text-gray-400 text-lg">Acompáñanos en el sorteo en tiempo real con total transparencia</p>
+            </div>
+
+            <!-- Countdown Before Event -->
+            <div class="glass-card rounded-2xl p-8 mb-8">
+                <div class="text-center mb-6">
+                    <div class="text-lg text-gray-400 mb-4">Próximo sorteo en vivo:</div>
+                    <h3 class="text-2xl font-bold font-display mb-6">iPhone 15 Pro Max - Sorteo #247</h3>
+                    <div class="countdown-timer">
+                        <div class="countdown-item">
+                            <div class="countdown-value" id="live-days">02</div>
+                            <div class="countdown-label">Días</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-value" id="live-hours">14</div>
+                            <div class="countdown-label">Horas</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-value" id="live-minutes">32</div>
+                            <div class="countdown-label">Min</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-value" id="live-seconds">45</div>
+                            <div class="countdown-label">Seg</div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-6">
+                        <i class="fas fa-bell mr-2"></i>
+                        Activa las notificaciones para no perderte el sorteo
+                    </p>
+                </div>
+            </div>
+
+            <!-- Live Stream -->
+            <div class="live-stream-container mb-8">
+                <div class="live-indicator">
+                    <span class="live-dot"></span>
+                    EN VIVO
+                </div>
+                <div class="w-full h-full flex items-center justify-center bg-dark-800">
+                    <div class="text-center">
+                        <i class="fas fa-video text-6xl text-gray-600 mb-4"></i>
+                        <p class="text-gray-400">Stream de YouTube Embed</p>
+                        <p class="text-sm text-gray-500 mt-2">Próximo sorteo: 15 Dic 2024, 8:00 PM</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat -->
+            <div class="glass-card rounded-2xl p-6">
+                <h2 class="text-2xl font-bold font-display mb-6">Chat en Vivo</h2>
+                <div class="h-96 overflow-y-auto mb-4 space-y-4" id="liveChat">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-full bg-primary-500 flex items-center justify-center text-sm font-bold">A</div>
+                        <div>
+                            <div class="text-sm"><span class="font-bold text-primary-400">Ana123</span> <span class="text-gray-500">hace 2 min</span></div>
+                            <div class="text-gray-300">¡Qué emoción! Espero ganar 🤞</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-full bg-accent-purple flex items-center justify-center text-sm font-bold">C</div>
+                        <div>
+                            <div class="text-sm"><span class="font-bold text-accent-purple">Carlos_G</span> <span class="text-gray-500">hace 1 min</span></div>
+                            <div class="text-gray-300">Tengo 50 tickets, ¡cruzo los dedos!</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <input type="text" placeholder="Escribe un mensaje..." class="input-field flex-1">
+                    <button class="btn-primary">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Enviar</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE: GANADORES -->
+    <div id="ganadores" class="page pt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center mb-16">
+                <h1 class="text-4xl md:text-5xl font-black font-display mb-4">
+                    Nuestros <span class="gradient-text">Ganadores</span>
+                </h1>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    Ganadores reales con premios entregados. Transparencia total.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="winnersGrid">
+                <!-- Will be populated by JS -->
+            </div>
+
+            <!-- Trust Message -->
+            <div class="glass-card rounded-2xl p-8 mt-12 text-center">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <i class="fas fa-shield-alt text-3xl text-primary-400"></i>
+                    <h2 class="text-2xl font-bold font-display">Transparencia Garantizada</h2>
+                </div>
+                <p class="text-gray-400 max-w-3xl mx-auto">
+                    Todos nuestros sorteos son transmitidos en vivo y los resultados son verificables en tiempo real. 
+                    Cada código es único y puede ser rastreado. Los ganadores son contactados inmediatamente después del sorteo.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Buy Tickets -->
+    <div class="modal-overlay" id="buyTicketsModal">
+        <div class="modal-content">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold font-display">Comprar Tickets</h2>
+                <button onclick="closeModal('buyTicketsModal')" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <div class="space-y-6">
+                <div class="text-center py-6">
+                    <div class="text-4xl font-black font-display gradient-text mb-2" id="modalBalance">0</div>
+                    <div class="text-gray-400">Tickets Disponibles</div>
+                </div>
+
+                <div>
+                    <label class="block text-sm text-gray-400 mb-2">Cantidad</label>
+                    <input type="number" id="buyQuantity" min="10" step="10" value="10" class="input-field" onchange="updateBuyTotal()">
+                </div>
+
+                <div class="flex items-center justify-between py-4 border-t border-b border-white/10">
+                    <span class="text-gray-400">Total:</span>
+                    <span id="buyTotal" class="text-2xl font-bold font-display gradient-text">$5.00</span>
+                </div>
+
+                <button onclick="confirmBuyTickets()" class="btn-primary w-full py-4 text-lg">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Confirmar Compra</span>
+                </button>
+
+                <div class="flex items-center justify-center gap-4 text-xs text-gray-500">
+                    <span><i class="fas fa-lock mr-1"></i>Pago Seguro</span>
+                    <span><i class="fas fa-bolt mr-1"></i>Entrega Inmediata</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Transparency -->
+    <div class="modal-overlay" id="transparencyModal">
+        <div class="modal-content max-w-3xl">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold font-display">
+                    <i class="fas fa-shield-alt text-primary-400 mr-2"></i>
+                    Transparencia del Sorteo
+                </h2>
+                <button onclick="closeModal('transparencyModal')" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <div class="space-y-6">
+                <div class="glass rounded-xl p-4">
+                    <div class="flex items-center gap-3 mb-3">
+                        <i class="fas fa-info-circle text-primary-400"></i>
+                        <span class="font-semibold">Resultados Verificables</span>
+                    </div>
+                    <div class="text-sm text-gray-400">
+                        Todos los códigos son generados aleatoriamente y verificables en tiempo real durante el sorteo en vivo.
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm text-gray-400 mb-2">Buscar Código</label>
+                    <input type="text" id="codeSearch" placeholder="Ej: A1B2C3" class="input-field" oninput="searchCode()">
+                </div>
+
+                <div class="code-grid" id="codesGrid">
+                    <!-- Codes will be generated by JS -->
+                </div>
+
+                <div class="text-center pt-4">
+                    <button onclick="simulateDraw()" class="btn-primary">
+                        <i class="fas fa-random"></i>
+                        <span>Simular Sorteo</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 glass-card rounded-xl p-4 transform translate-y-20 opacity-0 transition-all duration-300 z-9999">
+        <div class="flex items-center gap-3">
+            <i id="toastIcon" class="fas fa-check-circle text-green-500 text-xl"></i>
+            <span id="toastMessage" class="font-medium">Operación exitosa</span>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // STATE MANAGEMENT
+        // ============================================
+        let currentUser = null;
+        let ticketBalance = 0;
+        let currentRaffle = null;
+        let userRaffles = [];
+        let raffles = [];
+
+        // Mock Data with Urgency Elements
+        const mockRaffles = [
+            {
+                id: 1,
+                title: "iPhone 15 Pro Max 256GB",
+                description: "El último iPhone con chip A17 Pro, cámara de 48MP y titanio de grado aeroespacial. Incluye funda oficial y cargador rápido.",
+                image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600",
+                status: "active",
+                ticketsSold: 947,
+                totalTickets: 1000,
+                price: 5,
+                date: "2024-12-20T20:00:00",
+                live: false,
+                urgent: true
+            },
+            {
+                id: 2,
+                title: "MacBook Pro M3 16\"",
+                description: "Potencia extrema con el chip M3 Pro, pantalla Liquid Retina XDR y hasta 22 horas de batería. Perfecto para profesionales.",
+                image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600",
+                status: "active",
+                ticketsSold: 723,
+                totalTickets: 800,
+                price: 8,
+                date: "2024-12-25T19:00:00",
+                live: false,
+                urgent: false
+            },
+            {
+                id: 3,
+                title: "PlayStation 5 + 3 Juegos",
+                description: "Consola PS5 edición estándar con lector de discos. Incluye 3 juegos AAA a elección del ganador.",
+                image: "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=600",
+                status: "closed",
+                ticketsSold: 500,
+                totalTickets: 500,
+                price: 6,
+                date: "2024-12-15T21:00:00",
+                live: true,
+                urgent: false
+            },
+            {
+                id: 4,
+                title: "Rolex Submariner",
+                description: "Reloj de lujo icónico con caja de acero Oystersteel, bisel unidireccional y resistencia al agua hasta 300 metros.",
+                image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600",
+                status: "ended",
+                ticketsSold: 2000,
+                totalTickets: 2000,
+                price: 15,
+                date: "2024-11-30T20:00:00",
+                winner: "J***N M.",
+                live: false,
+                urgent: false
+            },
+            {
+                id: 5,
+                title: "Tesla Model 3",
+                description: "Auto eléctrico premium con piloto automático, 560km de autonomía y aceleración de 0-100 en 3.3 segundos.",
+                image: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=600",
+                status: "active",
+                ticketsSold: 4234,
+                totalTickets: 5000,
+                price: 10,
+                date: "2025-01-15T20:00:00",
+                live: false,
+                urgent: false
+            },
+            {
+                id: 6,
+                title: "Viaje a Dubai 5 Estrellas",
+                description: "Paquete todo incluido: vuelos, hotel 5 estrellas 7 noches, tours y experiencias exclusivas en Dubai.",
+                image: "https://images.unsplash.com/photo-1512453979798-5ea904ac66de?w=600",
+                status: "active",
+                ticketsSold: 856,
+                totalTickets: 1000,
+                price: 12,
+                date: "2025-01-20T19:00:00",
+                live: false,
+                urgent: true
+            }
+        ];
+
+        const winners = [
+            { id: 1, name: "J***N M.", prize: "Rolex Submariner", date: "30 Nov 2024", image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=200" },
+            { id: 2, name: "M***A R.", prize: "MacBook Pro M2", date: "15 Nov 2024", image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=200" },
+            { id: 3, name: "C***S L.", prize: "iPhone 14 Pro", date: "01 Nov 2024", image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=200" },
+            { id: 4, name: "A***A G.", prize: "PlayStation 5", date: "20 Oct 2024", image: "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=200" },
+            { id: 5, name: "D***D K.", prize: "Viaje a París", date: "05 Oct 2024", image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=200" },
+            { id: 6, name: "S***H P.", prize: "Bicicleta Eléctrica", date: "25 Sep 2024", image: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=200" }
+        ];
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            raffles = [...mockRaffles];
+            checkAuth();
+            renderFeaturedRaffles();
+            renderRafflesGrid();
+            renderAdminRafflesList();
+            renderWinners();
+            generateCodes();
+            startLiveCountdown();
+            
+            // Navbar scroll effect
+            window.addEventListener('scroll', () => {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('active', 'text-white', 'bg-white/10');
+                        b.classList.add('text-gray-400');
+                    });
+                    btn.classList.add('active', 'text-white', 'bg-white/10');
+                    btn.classList.remove('text-gray-400');
+                    filterRaffles(btn.getAttribute('data-filter'));
+                });
+            });
+        });
+
+        // ============================================
+        // NAVIGATION
+        // ============================================
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+
+            if (pageId === 'dashboard' && currentUser) {
+                updateDashboard();
+            }
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        // ============================================
+        // AUTHENTICATION
+        // ============================================
+        function checkAuth() {
+            const user = localStorage.getItem('currentUser');
+            if (user) {
+                currentUser = JSON.parse(user);
+                ticketBalance = parseInt(localStorage.getItem('ticketBalance') || '100');
+                userRaffles = JSON.parse(localStorage.getItem('userRaffles') || '[]');
+                updateAuthUI();
+            }
+        }
+
+        function loginWithGoogle() {
+            currentUser = { name: "Usuario Demo", email: "usuario@demo.com", avatar: "U" };
+            ticketBalance = 100;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            localStorage.setItem('ticketBalance', ticketBalance.toString());
+            updateAuthUI();
+            showToast('¡Bienvenido! Has iniciado sesión correctamente', 'success');
+            navigateTo('dashboard');
+        }
+
+        function handleEmailLogin(e) {
+            e.preventDefault();
+            loginWithGoogle();
+        }
+
+        function logout() {
+            currentUser = null;
+            ticketBalance = 0;
+            userRaffles = [];
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('ticketBalance');
+            localStorage.removeItem('userRaffles');
+            updateAuthUI();
+            showToast('Has cerrado sesión', 'info');
+            navigateTo('home');
+        }
+
+        function updateAuthUI() {
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const walletDisplay = document.getElementById('walletDisplay');
+
+            if (currentUser) {
+                loginBtn.classList.add('hidden');
+                logoutBtn.classList.remove('hidden');
+                walletDisplay.classList.remove('hidden');
+                updateBalance();
+            } else {
+                loginBtn.classList.remove('hidden');
+                logoutBtn.classList.add('hidden');
+                walletDisplay.classList.add('hidden');
+            }
+        }
+
+        function updateBalance() {
+            document.getElementById('ticketBalance').textContent = ticketBalance;
+            document.getElementById('mobileTicketBalance').textContent = ticketBalance;
+            document.getElementById('detailBalance').textContent = ticketBalance;
+            document.getElementById('dashboardBalance').textContent = ticketBalance;
+            document.getElementById('modalBalance').textContent = ticketBalance;
+        }
+
+        // ============================================
+        // RAFFLES RENDERING WITH URGENCY
+        // ============================================
+        function renderFeaturedRaffles() {
+            const container = document.getElementById('featuredRaffles');
+            const featured = raffles.filter(r => r.status === 'active').slice(0, 3);
+            container.innerHTML = featured.map(raffle => createRaffleCard(raffle)).join('');
+        }
+
+        function renderRafflesGrid() {
+            const container = document.getElementById('rafflesGrid');
+            container.innerHTML = raffles.map(raffle => createRaffleCard(raffle)).join('');
+        }
+
+        function createRaffleCard(raffle) {
+            const statusClass = raffle.status === 'active' ? 'badge-active' : raffle.status === 'closed' ? 'badge-closed' : 'badge-ended';
+            const statusText = raffle.status === 'active' ? 'Activo' : raffle.status === 'closed' ? 'Cerrado' : 'Terminado';
+            const remaining = raffle.totalTickets - raffle.ticketsSold;
+            const progress = (raffle.ticketsSold / raffle.totalTickets) * 100;
+            const isHot = remaining < raffle.totalTickets * 0.2;
+
+            return `
+                <div class="raffle-card">
+                    <div class="raffle-card-img">
+                        <img src="${raffle.image}" alt="${raffle.title}">
+                        <span class="absolute top-4 left-4 ${statusClass}">${statusText}</span>
+                        ${raffle.live ? '<span class="absolute top-4 right-4 badge badge-live"><span class="live-dot"></span> LIVE</span>' : ''}
+                        ${isHot && raffle.status === 'active' ? '<span class="absolute top-16 right-4 badge badge-hot"><i class="fas fa-fire mr-1"></i>Alta Demanda</span>' : ''}
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold font-display mb-2">${raffle.title}</h3>
+                        <p class="text-gray-400 text-sm mb-4 line-clamp-2">${raffle.description}</p>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-400">${raffle.ticketsSold}/${raffle.totalTickets} tickets</span>
+                                <span class="${isHot ? 'text-red-400 font-bold' : 'text-primary-400'}">${progress.toFixed(0)}%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${progress}%"></div>
+                            </div>
+                            ${isHot ? '<p class="text-xs text-red-400 mt-2"><i class="fas fa-exclamation-triangle mr-1"></i>¡Solo quedan ${remaining} tickets!</p>' : ''}
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-xs text-gray-400">Precio</div>
+                                <div class="text-lg font-bold text-accent-gold">${raffle.price} tickets</div>
+                            </div>
+                            <button onclick="viewRaffleDetail(${raffle.id})" class="btn-primary px-6 py-2">
+                                <span>Ver Detalles</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function filterRaffles(filter) {
+            const container = document.getElementById('rafflesGrid');
+            const filtered = filter === 'all' ? raffles : raffles.filter(r => r.status === filter);
+            container.innerHTML = filtered.map(raffle => createRaffleCard(raffle)).join('');
+        }
+
+        // ============================================
+        // RAFFLE DETAIL WITH COUNTDOWN
+        // ============================================
+        function viewRaffleDetail(id) {
+            currentRaffle = raffles.find(r => r.id === id);
+            if (!currentRaffle) return;
+
+            document.getElementById('detailImage').src = currentRaffle.image;
+            document.getElementById('detailTitle').textContent = currentRaffle.title;
+            document.getElementById('detailDescription').textContent = currentRaffle.description;
+            document.getElementById('detailTickets').textContent = currentRaffle.ticketsSold;
+            document.getElementById('detailRemaining').textContent = currentRaffle.totalTickets - currentRaffle.ticketsSold;
+            document.getElementById('detailPrice').textContent = currentRaffle.price;
+            
+            const progress = (currentRaffle.ticketsSold / currentRaffle.totalTickets) * 100;
+            document.getElementById('detailProgress').textContent = `${progress.toFixed(0)}%`;
+            document.getElementById('detailProgressFill').style.width = `${progress}%`;
+
+            const statusEl = document.getElementById('detailStatus');
+            statusEl.className = `badge ${currentRaffle.status === 'active' ? 'badge-active' : currentRaffle.status === 'closed' ? 'badge-closed' : 'badge-ended'}`;
+            statusEl.textContent = currentRaffle.status === 'active' ? 'Activo' : currentRaffle.status === 'closed' ? 'Cerrado' : 'Terminado';
+
+            document.getElementById('detailLive').classList.toggle('hidden', !currentRaffle.live);
+            document.getElementById('detailUrgent').classList.toggle('hidden', !currentRaffle.urgent);
+
+            document.getElementById('ticketQuantity').value = 1;
+            updateTotal();
+            updateBalance();
+            startDetailCountdown(currentRaffle.date);
+
+            navigateTo('sorteo-detalle');
+        }
+
+        function startDetailCountdown(dateString) {
+            const targetDate = new Date(dateString).getTime();
+            
+            const updateCountdown = () => {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                if (distance < 0) {
+                    document.getElementById('detailCountdown').innerHTML = '<div class="text-red-400 font-bold">¡Sorteo en progreso!</div>';
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+            };
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        }
+
+        function startLiveCountdown() {
+            const targetDate = new Date('2024-12-15T20:00:00').getTime();
+            
+            const updateCountdown = () => {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                if (distance < 0) return;
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById('live-days').textContent = String(days).padStart(2, '0');
+                document.getElementById('live-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('live-minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('live-seconds').textContent = String(seconds).padStart(2, '0');
+            };
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        }
+
+        function updateTotal() {
+            const quantity = parseInt(document.getElementById('ticketQuantity').value) || 0;
+            const total = quantity * currentRaffle.price;
+            document.getElementById('totalCost').textContent = `${total} tickets`;
+        }
+
+        function participate() {
+            if (!currentUser) {
+                showToast('Debes iniciar sesión para participar', 'error');
+                navigateTo('login');
+                return;
+            }
+
+            const quantity = parseInt(document.getElementById('ticketQuantity').value) || 0;
+            const cost = quantity * currentRaffle.price;
+
+            if (cost > ticketBalance) {
+                showToast('Saldo insuficiente. Compra más tickets.', 'error');
+                openBuyTicketsModal();
+                return;
+            }
+
+            ticketBalance -= cost;
+            currentRaffle.ticketsSold += quantity;
+            
+            userRaffles.push({
+                raffleId: currentRaffle.id,
+                raffleTitle: currentRaffle.title,
+                tickets: quantity,
+                date: new Date().toISOString()
+            });
+
+            localStorage.setItem('ticketBalance', ticketBalance.toString());
+            localStorage.setItem('userRaffles', JSON.stringify(userRaffles));
+
+            updateBalance();
+            updateDashboard();
+            showToast(`¡Has participado con ${quantity} tickets! Buena suerte 🍀`, 'success');
+            navigateTo('dashboard');
+        }
+
+        // ============================================
+        // DASHBOARD
+        // ============================================
+        function updateDashboard() {
+            if (!currentUser) return;
+
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userEmail').textContent = currentUser.email;
+
+            const activeCount = userRaffles.filter(r => {
+                const raffle = raffles.find(ra => ra.id === r.raffleId);
+                return raffle && raffle.status === 'active';
+            }).length;
+
+            const totalTickets = userRaffles.reduce((sum, r) => sum + r.tickets, 0);
+
+            document.getElementById('statActive').textContent = activeCount;
+            document.getElementById('statTickets').textContent = totalTickets;
+
+            const container = document.getElementById('myRaffles');
+            if (userRaffles.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-gray-400">
+                        <i class="fas fa-ticket-alt text-4xl mb-4 opacity-50"></i>
+                        <p>No has participado en ningún sorteo aún</p>
+                        <button onclick="navigateTo('sorteos')" class="btn-primary mt-4">
+                            <i class="fas fa-ticket-alt"></i>
+                            <span>Ver Sorteos</span>
+                        </button>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = userRaffles.map(r => {
+                    const raffle = raffles.find(ra => ra.id === r.raffleId);
+                    return `
+                        <div class="glass rounded-xl p-4 flex items-center gap-4">
+                            <img src="${raffle?.image || ''}" class="w-20 h-20 rounded-lg object-cover">
+                            <div class="flex-1">
+                                <div class="font-bold">${r.raffleTitle}</div>
+                                <div class="text-sm text-gray-400">${r.tickets} tickets • ${new Date(r.date).toLocaleDateString()}</div>
+                            </div>
+                            <span class="badge badge-active">Activo</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // ============================================
+        // ADMIN PANEL
+        // ============================================
+        function renderAdminRafflesList() {
+            const container = document.getElementById('adminRafflesList');
+            container.innerHTML = raffles.map(raffle => `
+                <div class="glass rounded-xl p-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <img src="${raffle.image}" class="w-12 h-12 rounded-lg object-cover">
+                        <div>
+                            <div class="font-bold text-sm">${raffle.title}</div>
+                            <div class="text-xs text-gray-400">${raffle.ticketsSold}/${raffle.totalTickets} tickets</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="editRaffle(${raffle.id})" class="text-primary-400 hover:text-primary-300 tooltip" data-tooltip="Editar">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button onclick="deleteRaffle(${raffle.id})" class="text-red-400 hover:text-red-300 tooltip" data-tooltip="Eliminar">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function createRaffle(e) {
+            e.preventDefault();
+            
+            const newRaffle = {
+                id: raffles.length + 1,
+                title: document.getElementById('adminTitle').value,
+                description: document.getElementById('adminDescription').value,
+                image: document.getElementById('adminImage').value || 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600',
+                status: 'active',
+                ticketsSold: 0,
+                totalTickets: parseInt(document.getElementById('adminTotalTickets').value),
+                price: parseInt(document.getElementById('adminPrice').value),
+                date: document.getElementById('adminDate').value,
+                live: false,
+                urgent: false
+            };
+
+            raffles.unshift(newRaffle);
+            renderAdminRafflesList();
+            renderRafflesGrid();
+            renderFeaturedRaffles();
+            
+            showToast('Sorteo creado exitosamente', 'success');
+            e.target.reset();
+        }
+
+        function deleteRaffle(id) {
+            if (confirm('¿Estás seguro de eliminar este sorteo?')) {
+                raffles = raffles.filter(r => r.id !== id);
+                renderAdminRafflesList();
+                renderRafflesGrid();
+                showToast('Sorteo eliminado', 'success');
+            }
+        }
+
+        function editRaffle(id) {
+            const raffle = raffles.find(r => r.id === id);
+            if (!raffle) return;
+
+            document.getElementById('adminTitle').value = raffle.title;
+            document.getElementById('adminDescription').value = raffle.description;
+            document.getElementById('adminTotalTickets').value = raffle.totalTickets;
+            document.getElementById('adminPrice').value = raffle.price;
+            document.getElementById('adminDate').value = raffle.date;
+            document.getElementById('adminImage').value = raffle.image;
+
+            showToast('Edita los campos y guarda', 'info');
+        }
+
+        // ============================================
+        // TRANSPARENCY
+        // ============================================
+        function generateCodes() {
+            const grid = document.getElementById('codesGrid');
+            const codes = [];
+            
+            for (let i = 0; i < 50; i++) {
+                const code = Math.random().toString(36).substring(2, 8).toUpperCase();
+                codes.push(code);
+            }
+
+            grid.innerHTML = codes.map(code => `
+                <div class="code-item" data-code="${code}">${code}</div>
+            `).join('');
+        }
+
+        function searchCode() {
+            const search = document.getElementById('codeSearch').value.toUpperCase();
+            const items = document.querySelectorAll('.code-item');
+
+            items.forEach(item => {
+                const code = item.getAttribute('data-code');
+                if (code.includes(search)) {
+                    item.style.display = 'block';
+                    item.style.background = 'rgba(14, 165, 233, 0.2)';
+                    item.style.borderColor = '#0EA5E9';
+                } else {
+                    item.style.display = search ? 'none' : 'block';
+                    item.style.background = '';
+                    item.style.borderColor = '';
+                }
+            });
+        }
+
+        function simulateDraw() {
+            const items = document.querySelectorAll('.code-item');
+            items.forEach(item => item.classList.remove('winner'));
+            
+            const winner = items[Math.floor(Math.random() * items.length)];
+            winner.classList.add('winner');
+            
+            showToast(`¡Ganador: ${winner.getAttribute('data-code')}!`, 'success');
+        }
+
+        function openTransparencyModal() {
+            document.getElementById('transparencyModal').classList.add('active');
+        }
+
+        // ============================================
+        // BUY TICKETS MODAL
+        // ============================================
+        function openBuyTicketsModal() {
+            if (!currentUser) {
+                showToast('Debes iniciar sesión para comprar tickets', 'error');
+                navigateTo('login');
+                return;
+            }
+            document.getElementById('buyTicketsModal').classList.add('active');
+            updateBuyTotal();
+        }
+
+        function updateBuyTotal() {
+            const quantity = parseInt(document.getElementById('buyQuantity').value) || 0;
+            const total = quantity * 0.50;
+            document.getElementById('buyTotal').textContent = `$${total.toFixed(2)}`;
+        }
+
+        function confirmBuyTickets() {
+            const quantity = parseInt(document.getElementById('buyQuantity').value) || 0;
+            ticketBalance += quantity;
+            localStorage.setItem('ticketBalance', ticketBalance.toString());
+            updateBalance();
+            closeModal('buyTicketsModal');
+            showToast(`¡Has comprado ${quantity} tickets! Ya están en tu cuenta 🎉`, 'success');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // ============================================
+        // WINNERS
+        // ============================================
+        function renderWinners() {
+            const container = document.getElementById('winnersGrid');
+            container.innerHTML = winners.map(winner => `
+                <div class="winner-card">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-accent-gold">
+                        <img src="${winner.image}" alt="${winner.name}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-2xl font-bold font-display mb-2">${winner.name}</div>
+                    <div class="text-accent-gold font-semibold mb-2">${winner.prize}</div>
+                    <div class="text-sm text-gray-400">${winner.date}</div>
+                    <div class="mt-4 pt-4 border-t border-white/10">
+                        <span class="badge badge-active"><i class="fas fa-check mr-1"></i>Verificado</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ============================================
+        // TOAST NOTIFICATIONS
+        // ============================================
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            const icons = {
+                success: 'fa-check-circle text-green-500',
+                error: 'fa-times-circle text-red-500',
+                info: 'fa-info-circle text-blue-500'
+            };
+
+            toastMessage.textContent = message;
+            toastIcon.className = `fas ${icons[type]} text-xl`;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Close modals on overlay click
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    overlay.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+```

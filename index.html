@@ -326,7 +326,7 @@
                     <span class="text-xl font-bold font-display">LUCKY<span class="gradient-text">DRAW</span></span>
                 </div>
 
-                <!-- Desktop Nav -->
+                <!-- Desktop Nav (Public Only for Demo) -->
                 <div class="desktop-nav hidden md:flex items-center gap-8">
                     <button onclick="navigateTo('home')" class="text-gray-300 hover:text-white transition-colors font-medium">Inicio</button>
                     <button onclick="navigateTo('sorteos')" class="text-gray-300 hover:text-white transition-colors font-medium">Sorteos</button>
@@ -340,7 +340,7 @@
                 <div class="flex items-center gap-4">
                     <div id="walletDisplay" class="hidden md:flex items-center gap-2 glass px-4 py-2 rounded-xl">
                         <i class="fas fa-coins text-accent-gold"></i>
-                        <span id="ticketBalance" class="font-bold">0</span>
+                        <span id="ticketBalance" class="font-bold">250</span>
                         <span class="text-sm text-gray-400">tickets</span>
                     </div>
                     <button id="loginBtn" onclick="navigateTo('login')" class="btn-primary">
@@ -387,11 +387,12 @@
                 <button onclick="navigateTo('ganadores'); toggleSidebar()" class="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition-colors text-gray-300 hover:text-white">
                     <i class="fas fa-trophy mr-3"></i>Ganadores
                 </button>
-                <button onclick="navigateTo('dashboard'); toggleSidebar()" class="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition-colors text-gray-300 hover:text-white">
-                    <i class="fas fa-user mr-3"></i>Mi Cuenta
+                <!-- Internal views only (hidden from public demo) -->
+                <button onclick="navigateTo('dashboard'); toggleSidebar()" class="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition-colors text-gray-500 hover:text-gray-400 opacity-50 cursor-not-allowed" title="Acceso interno - Demo pública">
+                    <i class="fas fa-user mr-3"></i>Mi Cuenta <span class="text-xs ml-2">(Demo)</span>
                 </button>
-                <button onclick="navigateTo('admin'); toggleSidebar()" class="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition-colors text-gray-300 hover:text-white">
-                    <i class="fas fa-cog mr-3"></i>Admin
+                <button onclick="navigateTo('admin'); toggleSidebar()" class="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition-colors text-gray-500 hover:text-gray-400 opacity-50 cursor-not-allowed" title="Acceso interno - Demo pública">
+                    <i class="fas fa-cog mr-3"></i>Admin <span class="text-xs ml-2">(Demo)</span>
                 </button>
             </div>
 
@@ -401,7 +402,7 @@
                         <i class="fas fa-coins text-accent-gold text-xl"></i>
                         <span class="text-sm text-gray-400">Saldo de Tickets</span>
                     </div>
-                    <div class="text-2xl font-bold font-display" id="mobileTicketBalance">0</div>
+                    <div class="text-2xl font-bold font-display" id="mobileTicketBalance">250</div>
                     <button onclick="openBuyTicketsModal()" class="btn-primary w-full mt-3 text-sm">
                         <i class="fas fa-plus"></i>
                         <span>Comprar Tickets</span>
@@ -644,7 +645,7 @@
                             <div class="text-sm text-gray-400">Restantes</div>
                         </div>
                         <div class="glass-card rounded-xl p-4 text-center">
-                            <div class="text-2xl font-bold font-display gradient-text" id="detailPrice">0</div>
+                            <div class="text-2xl font-bold font-display gradient-text" id="detailPrice">S/ 0</div>
                             <div class="text-sm text-gray-400">Precio/Ticket</div>
                         </div>
                     </div>
@@ -666,7 +667,7 @@
                             <span class="text-gray-400">Tu Saldo:</span>
                             <span class="text-2xl font-bold font-display text-accent-gold">
                                 <i class="fas fa-coins mr-2"></i>
-                                <span id="detailBalance">0</span>
+                                <span id="detailBalance">250</span> tickets
                             </span>
                         </div>
 
@@ -677,17 +678,32 @@
 
                         <div class="flex items-center justify-between mb-6 pb-6 border-b border-white/10">
                             <span class="text-lg">Total a Pagar:</span>
-                            <span id="totalCost" class="text-3xl font-bold font-display gradient-text">0 tickets</span>
+                            <span id="totalCost" class="text-3xl font-bold font-display gradient-text">S/ 0</span>
                         </div>
 
                         <button onclick="participate()" class="btn-primary w-full py-4 text-lg">
                             <i class="fas fa-ticket-alt text-xl"></i>
                             <span>Participar Ahora</span>
                         </button>
-                        
+
+                        <div class="grid grid-cols-3 gap-3 mt-4">
+                            <div class="text-center">
+                                <div class="text-xs text-gray-500 mb-1">Precio por ticket</div>
+                                <div class="text-sm font-bold text-white" id="unitPriceDisplay">S/ 0</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-xs text-gray-500 mb-1">Tickets restantes</div>
+                                <div class="text-sm font-bold text-white" id="remainingDisplay">0</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-xs text-gray-500 mb-1">Tu saldo</div>
+                                <div class="text-sm font-bold text-accent-gold" id="balanceDisplay">0</div>
+                            </div>
+                        </div>
+
                         <p class="text-center text-xs text-gray-500 mt-4">
                             <i class="fas fa-shield-alt mr-1"></i>
-                            Pago seguro • Resultados verificables
+                            Pago seguro • Resultados verificables • Entrega inmediata
                         </p>
                     </div>
 
@@ -769,7 +785,7 @@
                         <div class="flex items-center justify-between mb-6">
                             <div>
                                 <div class="text-sm opacity-80 mb-1">Saldo de Tickets</div>
-                                <div class="text-5xl font-black font-display" id="dashboardBalance">0</div>
+                                <div class="text-5xl font-black font-display" id="dashboardBalance">250</div>
                             </div>
                             <i class="fas fa-coins text-6xl opacity-30"></i>
                         </div>
@@ -783,14 +799,30 @@
                     <div class="glass-card rounded-2xl p-6">
                         <h2 class="text-2xl font-bold font-display mb-6">Mis Participaciones</h2>
                         <div id="myRaffles" class="space-y-4">
-                            <!-- Will be populated by JS -->
-                            <div class="text-center py-12 text-gray-400">
-                                <i class="fas fa-ticket-alt text-4xl mb-4 opacity-50"></i>
-                                <p>No has participado en ningún sorteo aún</p>
-                                <button onclick="navigateTo('sorteos')" class="btn-primary mt-4">
-                                    <i class="fas fa-ticket-alt"></i>
-                                    <span>Ver Sorteos</span>
-                                </button>
+                            <!-- Demo data for presentation -->
+                            <div class="glass rounded-xl p-4 flex items-center gap-4">
+                                <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=200" class="w-20 h-20 rounded-lg object-cover">
+                                <div class="flex-1">
+                                    <div class="font-bold">iPhone 15 Pro Max 256GB</div>
+                                    <div class="text-sm text-gray-400">15 tickets • 26/01/2025</div>
+                                </div>
+                                <span class="badge badge-active"><i class="fas fa-check mr-1"></i>Activo</span>
+                            </div>
+                            <div class="glass rounded-xl p-4 flex items-center gap-4">
+                                <img src="https://images.unsplash.com/photo-1544550581-5f7ceaf7f992?w=200" class="w-20 h-20 rounded-lg object-cover">
+                                <div class="flex-1">
+                                    <div class="font-bold">Viaje a Cancún Todo Incluido</div>
+                                    <div class="text-sm text-gray-400">8 tickets • 24/01/2025</div>
+                                </div>
+                                <span class="badge badge-active"><i class="fas fa-check mr-1"></i>Activo</span>
+                            </div>
+                            <div class="glass rounded-xl p-4 flex items-center gap-4">
+                                <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=200" class="w-20 h-20 rounded-lg object-cover">
+                                <div class="flex-1">
+                                    <div class="font-bold">Apple Watch Ultra 2</div>
+                                    <div class="text-sm text-gray-400">24 tickets • 20/01/2025</div>
+                                </div>
+                                <span class="badge badge-active"><i class="fas fa-check mr-1"></i>Activo</span>
                             </div>
                         </div>
                     </div>
@@ -802,11 +834,11 @@
                     <div class="glass-card rounded-2xl p-6">
                         <div class="flex items-center gap-4 mb-6">
                             <div class="w-16 h-16 rounded-full bg-gradient-to-br from-primary-500 to-accent-purple flex items-center justify-center text-2xl font-bold">
-                                U
+                                D
                             </div>
                             <div>
-                                <div id="userName" class="text-xl font-bold">Usuario</div>
-                                <div id="userEmail" class="text-gray-400 text-sm">usuario@email.com</div>
+                                <div class="text-xl font-bold">Demo User</div>
+                                <div class="text-gray-400 text-sm">demo@luckydraw.pe</div>
                             </div>
                         </div>
                         <button onclick="logout()" class="btn-secondary w-full">
@@ -821,11 +853,11 @@
                         <div class="space-y-4">
                             <div class="flex items-center justify-between">
                                 <span class="text-gray-400">Sorteos Activos</span>
-                                <span id="statActive" class="font-bold">0</span>
+                                <span id="statActive" class="font-bold">3</span>
                             </div>
                             <div class="flex items-center justify-between">
                                 <span class="text-gray-400">Tickets Totales</span>
-                                <span id="statTickets" class="font-bold">0</span>
+                                <span id="statTickets" class="font-bold">47</span>
                             </div>
                             <div class="flex items-center justify-between">
                                 <span class="text-gray-400">Premios Ganados</span>
@@ -939,8 +971,12 @@
             <!-- Countdown Before Event -->
             <div class="glass-card rounded-2xl p-8 mb-8">
                 <div class="text-center mb-6">
-                    <div class="text-lg text-gray-400 mb-4">Próximo sorteo en vivo:</div>
-                    <h3 class="text-2xl font-bold font-display mb-6">iPhone 15 Pro Max - Sorteo #247</h3>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-500/20 border border-red-500/30 text-red-400 text-sm font-semibold mb-4">
+                        <span class="live-dot" style="animation: blink 1s infinite;"></span>
+                        Transmisión en Vivo del Sorteo Principal
+                    </div>
+                    <h3 class="text-2xl font-bold font-display mb-2">iPhone 15 Pro Max - Sorteo #247</h3>
+                    <p class="text-gray-400 mb-6">Sábado 15 de Febrero, 2025 • 8:00 PM (Hora Perú)</p>
                     <div class="countdown-timer">
                         <div class="countdown-item">
                             <div class="countdown-value" id="live-days">02</div>
@@ -972,11 +1008,27 @@
                     <span class="live-dot"></span>
                     EN VIVO
                 </div>
-                <div class="w-full h-full flex items-center justify-center bg-dark-800">
-                    <div class="text-center">
-                        <i class="fas fa-video text-6xl text-gray-600 mb-4"></i>
-                        <p class="text-gray-400">Stream de YouTube Embed</p>
-                        <p class="text-sm text-gray-500 mt-2">Próximo sorteo: 15 Dic 2024, 8:00 PM</p>
+                <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-dark-800 to-dark-900 relative overflow-hidden">
+                    <!-- Animated background elements -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-primary-500/10 to-accent-purple/10"></div>
+                    <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-primary-500/20 rounded-full filter blur-3xl animate-pulse-slow"></div>
+                    <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-accent-purple/20 rounded-full filter blur-3xl animate-pulse-slow" style="animation-delay: 1s;"></div>
+                    
+                    <div class="text-center relative z-10 px-4">
+                        <div class="w-24 h-24 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center shadow-lg shadow-red-500/30 animate-pulse">
+                            <i class="fas fa-play text-4xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold font-display mb-2">Transmisión en Vivo del Sorteo</h3>
+                        <p class="text-gray-400 mb-4">Acompáñanos para presenciar el sorteo en tiempo real con total transparencia</p>
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-sm">
+                            <i class="fas fa-users text-primary-400"></i>
+                            <span id="liveViewers">2,847</span>
+                            <span class="text-gray-400">espectadores</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-4">
+                            <i class="fas fa-calendar mr-1"></i>
+                            Próximo sorteo: 15 Feb 2025, 8:00 PM
+                        </p>
                     </div>
                 </div>
             </div>
@@ -986,17 +1038,31 @@
                 <h2 class="text-2xl font-bold font-display mb-6">Chat en Vivo</h2>
                 <div class="h-96 overflow-y-auto mb-4 space-y-4" id="liveChat">
                     <div class="flex items-start gap-3">
-                        <div class="w-10 h-10 rounded-full bg-primary-500 flex items-center justify-center text-sm font-bold">A</div>
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center text-sm font-bold">M</div>
                         <div>
-                            <div class="text-sm"><span class="font-bold text-primary-400">Ana123</span> <span class="text-gray-500">hace 2 min</span></div>
-                            <div class="text-gray-300">¡Qué emoción! Espero ganar 🤞</div>
+                            <div class="text-sm"><span class="font-bold text-primary-400">María_L</span> <span class="text-gray-500">hace 3 min</span></div>
+                            <div class="text-gray-300">¡Qué emoción! Espero ganar el iPhone 🤞</div>
                         </div>
                     </div>
                     <div class="flex items-start gap-3">
-                        <div class="w-10 h-10 rounded-full bg-accent-purple flex items-center justify-center text-sm font-bold">C</div>
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-accent-purple to-accent-pink flex items-center justify-center text-sm font-bold">C</div>
                         <div>
-                            <div class="text-sm"><span class="font-bold text-accent-purple">Carlos_G</span> <span class="text-gray-500">hace 1 min</span></div>
-                            <div class="text-gray-300">Tengo 50 tickets, ¡cruzo los dedos!</div>
+                            <div class="text-sm"><span class="font-bold text-accent-purple">Carlos_G</span> <span class="text-gray-500">hace 2 min</span></div>
+                            <div class="text-gray-300">Tengo 25 tickets, ¡cruzo los dedos! 🍀</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-accent-gold to-orange-500 flex items-center justify-center text-sm font-bold">A</div>
+                        <div>
+                            <div class="text-sm"><span class="font-bold text-accent-gold">Ana123</span> <span class="text-gray-500">hace 1 min</span></div>
+                            <div class="text-gray-300">¿Alguien sabe si el sorteo es con bolas físicas?</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-sm font-bold">R</div>
+                        <div>
+                            <div class="text-sm"><span class="font-bold text-green-400">Roberto_P</span> <span class="text-gray-500">hace 30 seg</span></div>
+                            <div class="text-gray-300">¡Sí! Todo es transparente y en vivo 👍</div>
                         </div>
                     </div>
                 </div>
@@ -1024,7 +1090,137 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="winnersGrid">
-                <!-- Will be populated by JS -->
+                <!-- Winner Card 1 -->
+                <div class="winner-card">
+                    <div class="absolute top-4 right-4">
+                        <span class="badge badge-active"><i class="fas fa-check-circle mr-1"></i>Entregado</span>
+                    </div>
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-accent-gold">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200" alt="R***D M." class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-2xl font-bold font-display mb-1">R***D M.</div>
+                    <div class="text-accent-gold font-semibold mb-3">iPhone 15 Pro Max 256GB</div>
+                    <div class="flex items-center justify-center gap-2 text-sm text-gray-400 mb-4">
+                        <i class="fas fa-calendar"></i>
+                        <span>28 Ene 2025</span>
+                    </div>
+                    <div class="pt-4 border-t border-white/10">
+                        <div class="flex items-center justify-center gap-2 text-xs text-green-400">
+                            <i class="fas fa-truck"></i>
+                            <span>Premio entregado y verificado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Winner Card 2 -->
+                <div class="winner-card">
+                    <div class="absolute top-4 right-4">
+                        <span class="badge badge-active"><i class="fas fa-check-circle mr-1"></i>Entregado</span>
+                    </div>
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-accent-gold">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200" alt="L***A G." class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-2xl font-bold font-display mb-1">L***A G.</div>
+                    <div class="text-accent-gold font-semibold mb-3">MacBook Pro M3 16"</div>
+                    <div class="flex items-center justify-center gap-2 text-sm text-gray-400 mb-4">
+                        <i class="fas fa-calendar"></i>
+                        <span>15 Ene 2025</span>
+                    </div>
+                    <div class="pt-4 border-t border-white/10">
+                        <div class="flex items-center justify-center gap-2 text-xs text-green-400">
+                            <i class="fas fa-truck"></i>
+                            <span>Premio entregado y verificado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Winner Card 3 -->
+                <div class="winner-card">
+                    <div class="absolute top-4 right-4">
+                        <span class="badge badge-active"><i class="fas fa-check-circle mr-1"></i>Entregado</span>
+                    </div>
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-accent-gold">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200" alt="C***S R." class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-2xl font-bold font-display mb-1">C***S R.</div>
+                    <div class="text-accent-gold font-semibold mb-3">PlayStation 5 + 3 Juegos</div>
+                    <div class="flex items-center justify-center gap-2 text-sm text-gray-400 mb-4">
+                        <i class="fas fa-calendar"></i>
+                        <span>02 Ene 2025</span>
+                    </div>
+                    <div class="pt-4 border-t border-white/10">
+                        <div class="flex items-center justify-center gap-2 text-xs text-green-400">
+                            <i class="fas fa-truck"></i>
+                            <span>Premio entregado y verificado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Winner Card 4 -->
+                <div class="winner-card">
+                    <div class="absolute top-4 right-4">
+                        <span class="badge badge-active"><i class="fas fa-check-circle mr-1"></i>Entregado</span>
+                    </div>
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-accent-gold">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200" alt="M***A T." class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-2xl font-bold font-display mb-1">M***A T.</div>
+                    <div class="text-accent-gold font-semibold mb-3">Viaje a Cancún Todo Incluido</div>
+                    <div class="flex items-center justify-center gap-2 text-sm text-gray-400 mb-4">
+                        <i class="fas fa-calendar"></i>
+                        <span>20 Dic 2024</span>
+                    </div>
+                    <div class="pt-4 border-t border-white/10">
+                        <div class="flex items-center justify-center gap-2 text-xs text-green-400">
+                            <i class="fas fa-truck"></i>
+                            <span>Premio entregado y verificado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Winner Card 5 -->
+                <div class="winner-card">
+                    <div class="absolute top-4 right-4">
+                        <span class="badge badge-active"><i class="fas fa-check-circle mr-1"></i>Entregado</span>
+                    </div>
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-accent-gold">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200" alt="J***N L." class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-2xl font-bold font-display mb-1">J***N L.</div>
+                    <div class="text-accent-gold font-semibold mb-3">Apple Watch Ultra 2</div>
+                    <div class="flex items-center justify-center gap-2 text-sm text-gray-400 mb-4">
+                        <i class="fas fa-calendar"></i>
+                        <span>05 Dic 2024</span>
+                    </div>
+                    <div class="pt-4 border-t border-white/10">
+                        <div class="flex items-center justify-center gap-2 text-xs text-green-400">
+                            <i class="fas fa-truck"></i>
+                            <span>Premio entregado y verificado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Winner Card 6 -->
+                <div class="winner-card">
+                    <div class="absolute top-4 right-4">
+                        <span class="badge badge-active"><i class="fas fa-check-circle mr-1"></i>Entregado</span>
+                    </div>
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-accent-gold">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200" alt="A***A P." class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-2xl font-bold font-display mb-1">A***A P.</div>
+                    <div class="text-accent-gold font-semibold mb-3">Bicicleta Eléctrica Premium</div>
+                    <div class="flex items-center justify-center gap-2 text-sm text-gray-400 mb-4">
+                        <i class="fas fa-calendar"></i>
+                        <span>18 Nov 2024</span>
+                    </div>
+                    <div class="pt-4 border-t border-white/10">
+                        <div class="flex items-center justify-center gap-2 text-xs text-green-400">
+                            <i class="fas fa-truck"></i>
+                            <span>Premio entregado y verificado</span>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- Trust Message -->
@@ -1053,7 +1249,7 @@
 
             <div class="space-y-6">
                 <div class="text-center py-6">
-                    <div class="text-4xl font-black font-display gradient-text mb-2" id="modalBalance">0</div>
+                    <div class="text-4xl font-black font-display gradient-text mb-2" id="modalBalance">250</div>
                     <div class="text-gray-400">Tickets Disponibles</div>
                 </div>
 
@@ -1062,9 +1258,15 @@
                     <input type="number" id="buyQuantity" min="10" step="10" value="10" class="input-field" onchange="updateBuyTotal()">
                 </div>
 
-                <div class="flex items-center justify-between py-4 border-t border-b border-white/10">
-                    <span class="text-gray-400">Total:</span>
-                    <span id="buyTotal" class="text-2xl font-bold font-display gradient-text">$5.00</span>
+                <div class="glass rounded-xl p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-gray-400 text-sm">Precio por ticket:</span>
+                        <span class="font-bold text-accent-gold">S/ 0.50</span>
+                    </div>
+                    <div class="flex items-center justify-between py-3 border-t border-white/10">
+                        <span class="text-gray-400">Total:</span>
+                        <span id="buyTotal" class="text-2xl font-bold font-display gradient-text">S/ 5.00</span>
+                    </div>
                 </div>
 
                 <button onclick="confirmBuyTickets()" class="btn-primary w-full py-4 text-lg">
@@ -1075,6 +1277,7 @@
                 <div class="flex items-center justify-center gap-4 text-xs text-gray-500">
                     <span><i class="fas fa-lock mr-1"></i>Pago Seguro</span>
                     <span><i class="fas fa-bolt mr-1"></i>Entrega Inmediata</span>
+                    <span><i class="fas fa-check mr-1"></i>Verificado</span>
                 </div>
             </div>
         </div>
@@ -1149,10 +1352,10 @@
                 description: "El último iPhone con chip A17 Pro, cámara de 48MP y titanio de grado aeroespacial. Incluye funda oficial y cargador rápido.",
                 image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600",
                 status: "active",
-                ticketsSold: 947,
+                ticketsSold: 847,
                 totalTickets: 1000,
-                price: 5,
-                date: "2024-12-20T20:00:00",
+                price: 18,
+                date: "2025-02-15T20:00:00",
                 live: false,
                 urgent: true
             },
@@ -1162,10 +1365,10 @@
                 description: "Potencia extrema con el chip M3 Pro, pantalla Liquid Retina XDR y hasta 22 horas de batería. Perfecto para profesionales.",
                 image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600",
                 status: "active",
-                ticketsSold: 723,
+                ticketsSold: 623,
                 totalTickets: 800,
-                price: 8,
-                date: "2024-12-25T19:00:00",
+                price: 28,
+                date: "2025-02-20T19:00:00",
                 live: false,
                 urgent: false
             },
@@ -1177,24 +1380,23 @@
                 status: "closed",
                 ticketsSold: 500,
                 totalTickets: 500,
-                price: 6,
-                date: "2024-12-15T21:00:00",
+                price: 22,
+                date: "2025-02-10T21:00:00",
                 live: true,
                 urgent: false
             },
             {
                 id: 4,
-                title: "Rolex Submariner",
-                description: "Reloj de lujo icónico con caja de acero Oystersteel, bisel unidireccional y resistencia al agua hasta 300 metros.",
-                image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600",
-                status: "ended",
-                ticketsSold: 2000,
-                totalTickets: 2000,
-                price: 15,
-                date: "2024-11-30T20:00:00",
-                winner: "J***N M.",
+                title: "Viaje a Cancún Todo Incluido",
+                description: "Paquete 5 estrellas por 7 días para 2 personas. Vuelos, hotel, comidas y bebidas incluidas. ¡Vive la experiencia de tus sueños!",
+                image: "https://images.unsplash.com/photo-1544550581-5f7ceaf7f992?w=600",
+                status: "active",
+                ticketsSold: 912,
+                totalTickets: 1000,
+                price: 35,
+                date: "2025-03-01T20:00:00",
                 live: false,
-                urgent: false
+                urgent: true
             },
             {
                 id: 5,
@@ -1202,35 +1404,40 @@
                 description: "Auto eléctrico premium con piloto automático, 560km de autonomía y aceleración de 0-100 en 3.3 segundos.",
                 image: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=600",
                 status: "active",
-                ticketsSold: 4234,
+                ticketsSold: 3234,
                 totalTickets: 5000,
-                price: 10,
-                date: "2025-01-15T20:00:00",
+                price: 45,
+                date: "2025-03-15T20:00:00",
                 live: false,
                 urgent: false
             },
             {
                 id: 6,
-                title: "Viaje a Dubai 5 Estrellas",
-                description: "Paquete todo incluido: vuelos, hotel 5 estrellas 7 noches, tours y experiencias exclusivas en Dubai.",
-                image: "https://images.unsplash.com/photo-1512453979798-5ea904ac66de?w=600",
+                title: "Apple Watch Ultra 2",
+                description: "El reloj más resistente de Apple. Caja de titanio, GPS de precisión, resistencia al agua hasta 100m y hasta 36 horas de batería.",
+                image: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600",
                 status: "active",
-                ticketsSold: 856,
-                totalTickets: 1000,
-                price: 12,
-                date: "2025-01-20T19:00:00",
+                ticketsSold: 456,
+                totalTickets: 600,
+                price: 15,
+                date: "2025-02-25T19:00:00",
                 live: false,
-                urgent: true
+                urgent: false
+            },
+            {
+                id: 7,
+                title: "Bicicleta Eléctrica Premium",
+                description: "Bicicleta eléctrica de alta gama con autonomía de 80km, motor de 500W y diseño ultraligero en aluminio aeroespacial.",
+                image: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=600",
+                status: "ended",
+                ticketsSold: 400,
+                totalTickets: 400,
+                price: 20,
+                date: "2025-01-20T20:00:00",
+                winner: "A***A P.",
+                live: false,
+                urgent: false
             }
-        ];
-
-        const winners = [
-            { id: 1, name: "J***N M.", prize: "Rolex Submariner", date: "30 Nov 2024", image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=200" },
-            { id: 2, name: "M***A R.", prize: "MacBook Pro M2", date: "15 Nov 2024", image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=200" },
-            { id: 3, name: "C***S L.", prize: "iPhone 14 Pro", date: "01 Nov 2024", image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=200" },
-            { id: 4, name: "A***A G.", prize: "PlayStation 5", date: "20 Oct 2024", image: "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=200" },
-            { id: 5, name: "D***D K.", prize: "Viaje a París", date: "05 Oct 2024", image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=200" },
-            { id: 6, name: "S***H P.", prize: "Bicicleta Eléctrica", date: "25 Sep 2024", image: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=200" }
         ];
 
         // ============================================
@@ -1242,9 +1449,9 @@
             renderFeaturedRaffles();
             renderRafflesGrid();
             renderAdminRafflesList();
-            renderWinners();
             generateCodes();
             startLiveCountdown();
+            updateLiveViewers();
             
             // Navbar scroll effect
             window.addEventListener('scroll', () => {
@@ -1296,7 +1503,7 @@
             const user = localStorage.getItem('currentUser');
             if (user) {
                 currentUser = JSON.parse(user);
-                ticketBalance = parseInt(localStorage.getItem('ticketBalance') || '100');
+                ticketBalance = parseInt(localStorage.getItem('ticketBalance') || '250');
                 userRaffles = JSON.parse(localStorage.getItem('userRaffles') || '[]');
                 updateAuthUI();
             }
@@ -1304,7 +1511,7 @@
 
         function loginWithGoogle() {
             currentUser = { name: "Usuario Demo", email: "usuario@demo.com", avatar: "U" };
-            ticketBalance = 100;
+            ticketBalance = 250;
             localStorage.setItem('currentUser', JSON.stringify(currentUser));
             localStorage.setItem('ticketBalance', ticketBalance.toString());
             updateAuthUI();
@@ -1374,6 +1581,7 @@
             const remaining = raffle.totalTickets - raffle.ticketsSold;
             const progress = (raffle.ticketsSold / raffle.totalTickets) * 100;
             const isHot = remaining < raffle.totalTickets * 0.2;
+            const isLowStock = remaining < raffle.totalTickets * 0.1;
 
             return `
                 <div class="raffle-card">
@@ -1386,7 +1594,7 @@
                     <div class="p-6">
                         <h3 class="text-xl font-bold font-display mb-2">${raffle.title}</h3>
                         <p class="text-gray-400 text-sm mb-4 line-clamp-2">${raffle.description}</p>
-                        
+
                         <div class="mb-4">
                             <div class="flex justify-between text-sm mb-2">
                                 <span class="text-gray-400">${raffle.ticketsSold}/${raffle.totalTickets} tickets</span>
@@ -1395,13 +1603,13 @@
                             <div class="progress-bar">
                                 <div class="progress-fill" style="width: ${progress}%"></div>
                             </div>
-                            ${isHot ? '<p class="text-xs text-red-400 mt-2"><i class="fas fa-exclamation-triangle mr-1"></i>¡Solo quedan ${remaining} tickets!</p>' : ''}
+                            ${isLowStock && raffle.status === 'active' ? '<p class="text-xs text-red-400 mt-2"><i class="fas fa-exclamation-triangle mr-1"></i>¡Solo quedan ' + remaining + ' tickets!</p>' : ''}
                         </div>
 
                         <div class="flex items-center justify-between">
                             <div>
-                                <div class="text-xs text-gray-400">Precio</div>
-                                <div class="text-lg font-bold text-accent-gold">${raffle.price} tickets</div>
+                                <div class="text-xs text-gray-400">Precio por ticket</div>
+                                <div class="text-lg font-bold text-accent-gold">S/ ${raffle.price}</div>
                             </div>
                             <button onclick="viewRaffleDetail(${raffle.id})" class="btn-primary px-6 py-2">
                                 <span>Ver Detalles</span>
@@ -1431,8 +1639,8 @@
             document.getElementById('detailDescription').textContent = currentRaffle.description;
             document.getElementById('detailTickets').textContent = currentRaffle.ticketsSold;
             document.getElementById('detailRemaining').textContent = currentRaffle.totalTickets - currentRaffle.ticketsSold;
-            document.getElementById('detailPrice').textContent = currentRaffle.price;
-            
+            document.getElementById('detailPrice').textContent = `S/ ${currentRaffle.price}`;
+
             const progress = (currentRaffle.ticketsSold / currentRaffle.totalTickets) * 100;
             document.getElementById('detailProgress').textContent = `${progress.toFixed(0)}%`;
             document.getElementById('detailProgressFill').style.width = `${progress}%`;
@@ -1441,8 +1649,23 @@
             statusEl.className = `badge ${currentRaffle.status === 'active' ? 'badge-active' : currentRaffle.status === 'closed' ? 'badge-closed' : 'badge-ended'}`;
             statusEl.textContent = currentRaffle.status === 'active' ? 'Activo' : currentRaffle.status === 'closed' ? 'Cerrado' : 'Terminado';
 
+            // Urgency labels logic
+            const remaining = currentRaffle.totalTickets - currentRaffle.ticketsSold;
+            const isLowStock = remaining < currentRaffle.totalTickets * 0.15; // Less than 15%
+            const isHighDemand = currentRaffle.ticketsSold > currentRaffle.totalTickets * 0.5; // More than 50% sold
+            
+            const urgentEl = document.getElementById('detailUrgent');
+            urgentEl.classList.toggle('hidden', !currentRaffle.urgent && !isLowStock);
+            
+            if (isLowStock && currentRaffle.status === 'active') {
+                urgentEl.innerHTML = '<i class="fas fa-fire mr-1"></i>¡Últimos Tickets!';
+                urgentEl.classList.remove('hidden');
+            } else if (currentRaffle.urgent) {
+                urgentEl.innerHTML = '<i class="fas fa-clock mr-1"></i>Cierre Pronto';
+                urgentEl.classList.remove('hidden');
+            }
+
             document.getElementById('detailLive').classList.toggle('hidden', !currentRaffle.live);
-            document.getElementById('detailUrgent').classList.toggle('hidden', !currentRaffle.urgent);
 
             document.getElementById('ticketQuantity').value = 1;
             updateTotal();
@@ -1480,8 +1703,8 @@
         }
 
         function startLiveCountdown() {
-            const targetDate = new Date('2024-12-15T20:00:00').getTime();
-            
+            const targetDate = new Date('2025-02-15T20:00:00').getTime();
+
             const updateCountdown = () => {
                 const now = new Date().getTime();
                 const distance = targetDate - now;
@@ -1503,10 +1726,29 @@
             setInterval(updateCountdown, 1000);
         }
 
+        // Live viewers counter animation
+        function updateLiveViewers() {
+            const viewerEl = document.getElementById('liveViewers');
+            if (!viewerEl) return;
+            
+            // Simulate viewers fluctuation
+            setInterval(() => {
+                const currentViewers = parseInt(viewerEl.textContent.replace(',', ''));
+                const change = Math.floor(Math.random() * 50) - 20; // -20 to +30
+                const newViewers = Math.max(2500, Math.min(3500, currentViewers + change));
+                viewerEl.textContent = newViewers.toLocaleString();
+            }, 3000);
+        }
+
         function updateTotal() {
             const quantity = parseInt(document.getElementById('ticketQuantity').value) || 0;
             const total = quantity * currentRaffle.price;
-            document.getElementById('totalCost').textContent = `${total} tickets`;
+            const remaining = currentRaffle.totalTickets - currentRaffle.ticketsSold;
+            
+            document.getElementById('totalCost').textContent = `S/ ${total}`;
+            document.getElementById('unitPriceDisplay').textContent = `S/ ${currentRaffle.price}`;
+            document.getElementById('remainingDisplay').textContent = remaining;
+            document.getElementById('balanceDisplay').textContent = ticketBalance;
         }
 
         function participate() {
@@ -1732,7 +1974,7 @@
         function updateBuyTotal() {
             const quantity = parseInt(document.getElementById('buyQuantity').value) || 0;
             const total = quantity * 0.50;
-            document.getElementById('buyTotal').textContent = `$${total.toFixed(2)}`;
+            document.getElementById('buyTotal').textContent = `S/ ${total.toFixed(2)}`;
         }
 
         function confirmBuyTickets() {
@@ -1746,26 +1988,6 @@
 
         function closeModal(modalId) {
             document.getElementById(modalId).classList.remove('active');
-        }
-
-        // ============================================
-        // WINNERS
-        // ============================================
-        function renderWinners() {
-            const container = document.getElementById('winnersGrid');
-            container.innerHTML = winners.map(winner => `
-                <div class="winner-card">
-                    <div class="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-accent-gold">
-                        <img src="${winner.image}" alt="${winner.name}" class="w-full h-full object-cover">
-                    </div>
-                    <div class="text-2xl font-bold font-display mb-2">${winner.name}</div>
-                    <div class="text-accent-gold font-semibold mb-2">${winner.prize}</div>
-                    <div class="text-sm text-gray-400">${winner.date}</div>
-                    <div class="mt-4 pt-4 border-t border-white/10">
-                        <span class="badge badge-active"><i class="fas fa-check mr-1"></i>Verificado</span>
-                    </div>
-                </div>
-            `).join('');
         }
 
         // ============================================
